@@ -147,22 +147,169 @@
     });
   }
 
-  /* 5. Interactive Service Area Pills */
+  /* 5. Interactive Service Area Map (Leaflet) + Two-Way City Pill & ZIP Sync */
   var cityStatus = document.getElementById('city-status');
   var reqCity = document.getElementById('req-city');
+  var mapEl = document.getElementById('service-area-map');
+  var mapResetBtn = document.getElementById('map-reset-btn');
+  var zipForm = document.getElementById('zip-lookup-form');
+  var zipInput = document.getElementById('zip-lookup-input');
+
+  var serviceCities = [
+    { name: 'Vancouver', county: 'Clark County, WA', lat: 45.6387, lon: -122.6615, hq: true, zips: ['98660','98661','98662','98663','98664','98665','98666','98668','98682','98683','98684','98685','98686','98687'], note: 'Home base for RJ Plumbing Services — serving all Vancouver neighborhoods.' },
+    { name: 'Battle Ground', county: 'Clark County, WA', lat: 45.7809, lon: -122.5334, zips: ['98604'], note: 'Full residential plumbing, water heaters, drains & repiping.' },
+    { name: 'Ridgefield', county: 'Clark County, WA', lat: 45.8151, lon: -122.7426, zips: ['98642'], note: 'Local home plumbers serving Ridgefield neighborhoods & acreage.' },
+    { name: 'Woodland', county: 'Cowlitz / Clark County, WA', lat: 45.9046, lon: -122.7440, zips: ['98674'], note: 'Serving Woodland homes along I-5 and the Lewis River valley.' },
+    { name: 'Camas', county: 'Clark County, WA', lat: 45.5871, lon: -122.3995, zips: ['98607'], note: 'Water heaters, leak detection, remodels & drain cleaning in Camas.' },
+    { name: 'Washougal', county: 'Clark County, WA', lat: 45.5826, lon: -122.3534, zips: ['98671'], note: 'Honest residential plumbing across Washougal & east Clark County.' },
+    { name: 'La Center', county: 'Clark County, WA', lat: 45.8629, lon: -122.6712, zips: ['98629'], note: 'Residential plumbing & water line service for La Center homes.' },
+    { name: 'Brush Prairie', county: 'Clark County, WA', lat: 45.7337, lon: -122.5487, zips: ['98606'], note: 'Water softeners, water heaters & home plumbing in Brush Prairie.' },
+    { name: 'Hockinson', county: 'Clark County, WA', lat: 45.7376, lon: -122.4676, zips: ['98606'], note: 'Trusted home plumbers serving Hockinson & surrounding rural homes.' },
+    { name: 'Salmon Creek', county: 'Clark County, WA', lat: 45.7165, lon: -122.6659, zips: ['98686'], note: 'Fast local service for Salmon Creek homeowners.' },
+    { name: 'Hazel Dell', county: 'Clark County, WA', lat: 45.6807, lon: -122.6673, zips: ['98665'], note: 'Drain cleaning, fixtures & water heater repair in Hazel Dell.' },
+    { name: 'Felida', county: 'Clark County, WA', lat: 45.7118, lon: -122.7048, zips: ['98685'], note: 'Residential plumbing & leak detection throughout Felida.' },
+    { name: 'Orchards', county: 'Clark County, WA', lat: 45.6676, lon: -122.5637, zips: ['98682'], note: 'Same friendly Vancouver team serving Orchards homes.' },
+    { name: 'Amboy', county: 'Clark County, WA', lat: 45.9107, lon: -122.4448, zips: ['98601'], note: 'We travel out to Amboy homes — clear quotes before any work starts.' },
+    { name: 'Yacolt', county: 'Clark County, WA', lat: 45.8662, lon: -122.4054, zips: ['98675'], note: 'Serving Yacolt & north Clark County homeowners Mon–Fri, 8am–5pm.' }
+  ];
+
+  var cityByName = {};
+  serviceCities.forEach(function (c) { cityByName[c.name.toLowerCase()] = c; });
+
+  var map = null;
+  var markersByName = {};
+  var defaultBounds = null;
+
+  function setStatus(htmlStr, isWarn) {
+    if (!cityStatus) return;
+    cityStatus.classList.toggle('warn', Boolean(isWarn));
+    cityStatus.innerHTML = htmlStr;
+  }
+
+  function selectCity(cityName, shouldFly) {
+    var city = cityByName[cityName.toLowerCase()];
+    if (!city) return;
+
+    document.querySelectorAll('.city-pill').forEach(function (p) {
+      p.classList.toggle('active', p.getAttribute('data-city').toLowerCase() === city.name.toLowerCase());
+    });
+
+    setStatus(
+      '<span class="status-check">&#10003;</span>' +
+      '<span><strong>Yes — we serve homes in ' + city.name + '!</strong> ' + city.county + ' &middot; Mon–Fri, 8am–5pm &middot; <a href="tel:3609546893">(360) 954-6893</a></span>',
+      false
+    );
+
+    if (reqCity) reqCity.value = city.name + ', WA';
+
+    if (map && markersByName[city.name]) {
+      Object.keys(markersByName).forEach(function (k) {
+        var el = markersByName[k].getElement();
+        var pin = el && el.querySelector('.rj-pin');
+        if (pin) pin.classList.toggle('active', k === city.name);
+      });
+      if (shouldFly !== false) {
+        map.flyTo([city.lat, city.lon], 12, { duration: 0.7 });
+      }
+      markersByName[city.name].openPopup();
+    }
+  }
+
+  if (mapEl && window.L) {
+    map = L.map(mapEl, {
+      center: [45.735, -122.565],
+      zoom: 10,
+      scrollWheelZoom: false,
+      zoomControl: true
+    });
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      maxZoom: 18
+    }).addTo(map);
+
+    /* Highlighted Clark & Woodland/Cowlitz service area polygon */
+    var coverageCoords = [
+      [45.555, -122.735],
+      [45.640, -122.780],
+      [45.795, -122.805],
+      [45.945, -122.800],
+      [45.955, -122.420],
+      [45.885, -122.345],
+      [45.660, -122.300],
+      [45.545, -122.310],
+      [45.545, -122.530]
+    ];
+    var coveragePoly = L.polygon(coverageCoords, {
+      color: '#0EA5E9',
+      weight: 2.5,
+      dashArray: '6 5',
+      fillColor: '#38BDF8',
+      fillOpacity: 0.14
+    }).addTo(map);
+
+    defaultBounds = coveragePoly.getBounds().pad(0.08);
+    map.fitBounds(defaultBounds);
+
+    serviceCities.forEach(function (city) {
+      var icon = L.divIcon({
+        className: 'rj-pin-wrap',
+        html: '<div class="rj-pin' + (city.hq ? ' hq active' : '') + '">' + (city.hq ? '★' : '') + '</div>',
+        iconSize: city.hq ? [30, 30] : [24, 24],
+        iconAnchor: city.hq ? [15, 15] : [12, 12],
+        popupAnchor: [0, -14]
+      });
+
+      var popupHtml =
+        '<div class="rj-popup">' +
+        '<h4>' + city.name + (city.hq ? ' (HQ)' : '') + '</h4>' +
+        '<div class="pop-county">' + city.county + '</div>' +
+        '<p>' + city.note + '</p>' +
+        '<div class="pop-actions">' +
+        '<a class="pop-call" href="tel:3609546893">Call (360) 954-6893</a>' +
+        '<a class="pop-book" href="#book">Book</a>' +
+        '</div></div>';
+
+      var marker = L.marker([city.lat, city.lon], { icon: icon }).addTo(map).bindPopup(popupHtml);
+      marker.on('click', function () {
+        selectCity(city.name, false);
+      });
+      markersByName[city.name] = marker;
+    });
+
+    if (mapResetBtn) {
+      mapResetBtn.addEventListener('click', function () {
+        map.closePopup();
+        map.flyToBounds(defaultBounds, { duration: 0.7 });
+      });
+    }
+  }
+
   document.querySelectorAll('.city-pill').forEach(function (pill) {
     pill.addEventListener('click', function () {
-      document.querySelectorAll('.city-pill').forEach(function (p) { p.classList.remove('active'); });
-      pill.classList.add('active');
-      var city = pill.getAttribute('data-city');
-      if (cityStatus) {
-        cityStatus.innerHTML =
-          '<span class="status-check">&#10003;</span>' +
-          '<span><strong>Yes — we serve homes in ' + city + '!</strong> Mon–Fri, 8am–5pm &middot; Call <a href="tel:3609546893">(360) 954-6893</a></span>';
-      }
-      if (reqCity) reqCity.value = city + ', WA';
+      selectCity(pill.getAttribute('data-city'), true);
     });
   });
+
+  if (zipForm && zipInput) {
+    zipForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = (zipInput.value || '').trim().toLowerCase();
+      if (!q) return;
+      var match = serviceCities.find(function (c) {
+        return c.name.toLowerCase().indexOf(q) >= 0 || c.zips.indexOf(q) >= 0;
+      });
+      if (match) {
+        selectCity(match.name, true);
+      } else {
+        setStatus(
+          '<span class="status-check">?</span>' +
+          '<span><strong>Not listed? Just ask!</strong> We serve homes across Clark &amp; Cowlitz Counties — call <a href="tel:3609546893">(360) 954-6893</a> to check your address.</span>',
+          true
+        );
+      }
+    });
+  }
 
   /* 6. Preview Booking Form */
   var bookForm = document.getElementById('preview-book-form');

@@ -1116,3 +1116,211 @@ img { max-width: 100%; height: auto; display: block; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .scroll-drop, .hm-eyes { animation: none; }
 }
+
+/* ---------- Custom Logo Beaver Mouse Cursor (Desktop fine-pointer) ---------- */
+@media (pointer: fine) {
+  html, body {
+    cursor: url('assets/beaver-cursor.png') 10 18, auto;
+  }
+  a, button, summary, [role="button"], .city-pill, .tab-btn, .chip, .mascot-wrap,
+  .leaflet-interactive, .leaflet-control-zoom a {
+    cursor: url('assets/beaver-cursor-pointer.png') 10 18, pointer !important;
+  }
+  input, textarea {
+    cursor: text;
+  }
+}
+
+/* ---------- Interactive Service Area Map & ZIP Lookup ---------- */
+.zip-lookup {
+  margin-bottom: 18px;
+}
+.zip-lookup-row {
+  display: flex;
+  gap: 8px;
+}
+.zip-lookup-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14.5px;
+  background: #fff;
+  color: var(--ink);
+}
+.zip-lookup-row input:focus {
+  outline: none;
+  border-color: var(--water);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+}
+.city-status.warn {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+}
+.city-status.warn .status-check {
+  background: var(--gold-dark);
+}
+
+.map-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+.map-card-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: var(--navy);
+  color: #fff;
+}
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #DCE8F4;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot-hq, .dot-city, .dot-zone {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.dot-hq { background: var(--gold); border: 2px solid #fff; }
+.dot-city { background: var(--water); border: 2px solid #fff; }
+.dot-zone {
+  border-radius: 3px;
+  background: rgba(14, 165, 233, 0.25);
+  border: 1.5px solid var(--water-bright);
+}
+.map-reset-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  transition: background 0.18s ease;
+}
+.map-reset-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+.service-area-map {
+  width: 100%;
+  height: 430px;
+  z-index: 1;
+  background: #DCE8F2;
+}
+@media (max-width: 640px) {
+  .service-area-map { height: 340px; }
+}
+.map-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  background: #F8FAFC;
+  border-top: 1px solid var(--border);
+  font-size: 12.8px;
+  color: var(--muted);
+}
+.map-card-foot a { color: var(--water-deep); font-weight: 800; text-decoration: none; }
+
+/* Custom Leaflet Markers & Popups */
+.rj-pin {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--water-deep);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(18, 28, 38, 0.35);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.rj-pin.hq {
+  width: 30px;
+  height: 30px;
+  background: var(--gold);
+  border: 3px solid var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 900;
+}
+.rj-pin.active {
+  transform: scale(1.25);
+  background: var(--gold);
+  border-color: var(--navy);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 12px 28px rgba(18, 28, 38, 0.22) !important;
+  border: 1.5px solid rgba(14, 165, 233, 0.3);
+}
+.rj-popup {
+  font-family: "Nunito Sans", sans-serif;
+  min-width: 195px;
+}
+.rj-popup h4 {
+  font-family: "Roboto Slab", serif;
+  font-size: 16px;
+  margin: 0 0 3px;
+  color: var(--navy);
+}
+.rj-popup .pop-county {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--water-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.rj-popup p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.rj-popup .pop-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rj-popup .pop-call {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.rj-popup .pop-book {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  text-decoration: none;
+}

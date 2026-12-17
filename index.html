@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -557,48 +558,68 @@
     </section>
 
     <!-- Interactive Service Area Section -->
-    <section class="section area-section" id="service-area" data-section-name="Serving Vancouver, Clark & Cowlitz Counties!" data-section-id="area">
-      <div class="container area-grid">
-        <div class="area-copy reveal">
+    <section class="section area-section" id="service-area" data-section-name="Explore our Clark & Cowlitz County map!" data-section-id="area">
+      <div class="container">
+        <div class="section-head reveal">
           <span class="section-kicker">WHERE WE WORK</span>
           <h2>Proudly Serving Vancouver &amp; Clark County</h2>
-          <p>We're based in Vancouver and work on homes throughout Clark County, from the farms out by Amboy and Yacolt to the neighborhoods of Vancouver, Camas and Washougal. If you're not sure we come out your way, just ask.</p>
-
-          <div class="area-group-label">Featured cities</div>
-          <div class="city-pills featured-pills" id="city-pills">
-            <button type="button" class="city-pill featured active" data-city="Vancouver">Vancouver</button>
-            <button type="button" class="city-pill featured" data-city="Battle Ground">Battle Ground</button>
-            <button type="button" class="city-pill featured" data-city="Ridgefield">Ridgefield</button>
-            <button type="button" class="city-pill featured" data-city="Woodland">Woodland</button>
-          </div>
-
-          <div class="area-group-label">Also serving</div>
-          <div class="city-pills">
-            <button type="button" class="city-pill" data-city="Camas">Camas</button>
-            <button type="button" class="city-pill" data-city="Washougal">Washougal</button>
-            <button type="button" class="city-pill" data-city="La Center">La Center</button>
-            <button type="button" class="city-pill" data-city="Brush Prairie">Brush Prairie</button>
-            <button type="button" class="city-pill" data-city="Hockinson">Hockinson</button>
-            <button type="button" class="city-pill" data-city="Salmon Creek">Salmon Creek</button>
-            <button type="button" class="city-pill" data-city="Hazel Dell">Hazel Dell</button>
-            <button type="button" class="city-pill" data-city="Felida">Felida</button>
-            <button type="button" class="city-pill" data-city="Orchards">Orchards</button>
-            <button type="button" class="city-pill" data-city="Amboy">Amboy</button>
-            <button type="button" class="city-pill" data-city="Yacolt">Yacolt</button>
-          </div>
-
-          <div class="city-status" id="city-status" aria-live="polite">
-            <span class="status-check">&#10003;</span>
-            <span><strong>Yes — we serve homes in Vancouver!</strong> Mon–Fri, 8am–5pm &middot; Call <a href="tel:3609546893">(360) 954-6893</a></span>
-          </div>
+          <p>We're based in Vancouver and work on homes throughout Clark County and Woodland — from the farms out by Amboy and Yacolt to Vancouver, Camas and Washougal. Tap any pin or city below to check coverage.</p>
         </div>
 
-        <div class="area-visual reveal" style="--delay: 120ms">
-          <div class="area-card-box">
-            <img src="assets/hero-van.jpg" alt="RJ Plumbing service van parked outside a local home" loading="lazy">
-            <div class="area-card-caption">
-              <strong>Clark &amp; Cowlitz County Homes</strong>
-              <span>Tap any community on the left to check coverage, or call (360) 954-6893.</span>
+        <div class="area-grid">
+          <div class="area-copy reveal">
+            <form class="zip-lookup" id="zip-lookup-form" autocomplete="off">
+              <label for="zip-lookup-input" class="area-group-label" style="margin-top:0">Check if we serve your area</label>
+              <div class="zip-lookup-row">
+                <input id="zip-lookup-input" type="text" placeholder="Enter city or ZIP (e.g. 98682 or Camas)" aria-label="Enter city name or ZIP code">
+                <button type="submit" class="btn btn-navy btn-sm">Check</button>
+              </div>
+            </form>
+
+            <div class="area-group-label">Featured cities</div>
+            <div class="city-pills featured-pills" id="city-pills">
+              <button type="button" class="city-pill featured active" data-city="Vancouver">Vancouver (HQ)</button>
+              <button type="button" class="city-pill featured" data-city="Battle Ground">Battle Ground</button>
+              <button type="button" class="city-pill featured" data-city="Ridgefield">Ridgefield</button>
+              <button type="button" class="city-pill featured" data-city="Woodland">Woodland</button>
+            </div>
+
+            <div class="area-group-label">Also serving</div>
+            <div class="city-pills">
+              <button type="button" class="city-pill" data-city="Camas">Camas</button>
+              <button type="button" class="city-pill" data-city="Washougal">Washougal</button>
+              <button type="button" class="city-pill" data-city="La Center">La Center</button>
+              <button type="button" class="city-pill" data-city="Brush Prairie">Brush Prairie</button>
+              <button type="button" class="city-pill" data-city="Hockinson">Hockinson</button>
+              <button type="button" class="city-pill" data-city="Salmon Creek">Salmon Creek</button>
+              <button type="button" class="city-pill" data-city="Hazel Dell">Hazel Dell</button>
+              <button type="button" class="city-pill" data-city="Felida">Felida</button>
+              <button type="button" class="city-pill" data-city="Orchards">Orchards</button>
+              <button type="button" class="city-pill" data-city="Amboy">Amboy</button>
+              <button type="button" class="city-pill" data-city="Yacolt">Yacolt</button>
+            </div>
+
+            <div class="city-status" id="city-status" aria-live="polite">
+              <span class="status-check">&#10003;</span>
+              <span><strong>Yes — we serve homes in Vancouver!</strong> Clark County, WA &middot; Mon–Fri, 8am–5pm &middot; <a href="tel:3609546893">(360) 954-6893</a></span>
+            </div>
+          </div>
+
+          <div class="area-visual reveal" style="--delay: 100ms">
+            <div class="map-card">
+              <div class="map-card-bar">
+                <div class="map-legend">
+                  <span class="legend-item"><i class="dot-hq"></i> Vancouver HQ</span>
+                  <span class="legend-item"><i class="dot-city"></i> Service City</span>
+                  <span class="legend-item"><i class="dot-zone"></i> Service Area</span>
+                </div>
+                <button type="button" class="map-reset-btn" id="map-reset-btn">Reset View</button>
+              </div>
+              <div id="service-area-map" class="service-area-map" role="region" aria-label="Interactive RJ Plumbing Services coverage map for Vancouver, Clark County, and Woodland, WA"></div>
+              <div class="map-card-foot">
+                <span>Click any pin or city button to zoom in &middot; Use + / &minus; to zoom</span>
+                <a href="tel:3609546893">Not sure? Call (360) 954-6893</a>
+              </div>
             </div>
           </div>
         </div>
@@ -796,6 +817,7 @@
 
   
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="app.js"></script>
 </body>
 </html>
