@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RJ Plumbing Services | Friendly, Local Plumbers in Vancouver, WA</title>
+  <meta name="description" content="Family-owned residential plumbers in Vancouver, WA serving Clark and Cowlitz Counties. Licensed, bonded &amp; insured (WA RJPLUPS797M8). Call (360) 954-6893.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Scroll-linked Water Trail Canvas + House Mascot -->
+  <canvas id="water-trail-canvas" aria-hidden="true"></canvas>
+
+  <div id="house-mascot-wrap" class="mascot-wrap" role="button" tabindex="0" aria-label="RJ Plumbing House Mascot — click for a splash and local tip">
+    <div id="mascot-bubble" class="mascot-bubble" aria-live="polite">
+      <span class="mascot-bubble-text">Your home's in good hands!</span>
+    </div>
+    <div class="mascot-ripple" aria-hidden="true"></div>
+    <svg id="house-mascot-svg" class="mascot-svg" viewBox="0 0 110 118" width="76" height="82" aria-hidden="true">
+      <defs>
+        <linearGradient id="hmRoof" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F0B354"/>
+          <stop offset="100%" stop-color="#C98324"/>
+        </linearGradient>
+        <linearGradient id="hmWall" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="100%" stop-color="#E6F1FA"/>
+        </linearGradient>
+        <linearGradient id="hmCap" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1E3A5F"/>
+          <stop offset="100%" stop-color="#121C26"/>
+        </linearGradient>
+        <linearGradient id="hmDrop" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#7DD3FC"/>
+          <stop offset="100%" stop-color="#0284C7"/>
+        </linearGradient>
+        <filter id="hmShadow" x="-20%" y="-15%" width="140%" height="145%">
+          <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0B1929" flood-opacity="0.32"/>
+        </filter>
+      </defs>
+      <g filter="url(#hmShadow)">
+        <!-- Chimney -->
+        <rect x="74" y="25" width="12" height="22" rx="2.5" fill="#1B3147" stroke="#121C26" stroke-width="2.2"/>
+        <rect x="71.5" y="22" width="17" height="5" rx="2" fill="#DE9D3D" stroke="#121C26" stroke-width="1.8"/>
+        <!-- House body -->
+        <path d="M22 53 L88 53 L88 95 C88 100 84 104 79 104 L31 104 C26 104 22 100 22 95 Z" fill="url(#hmWall)" stroke="#121C26" stroke-width="2.6"/>
+        <!-- Subtle siding stripes -->
+        <line x1="25" y1="68" x2="85" y2="68" stroke="#CFE3F5" stroke-width="1.2"/>
+        <line x1="25" y1="84" x2="85" y2="84" stroke="#CFE3F5" stroke-width="1.2"/>
+        <!-- Roof -->
+        <path d="M11 56 L55 21 L99 56 L92 63 L55 33 L18 63 Z" fill="url(#hmRoof)" stroke="#121C26" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Plumber Cap sitting jauntily on roof peak -->
+        <path d="M36 27 C36 14 45 8 55 8 C65 8 73 14 74 26 Z" fill="url(#hmCap)" stroke="#121C26" stroke-width="2.2"/>
+        <path d="M33 26 C46 21 67 22 83 28 C76 32 58 31 35 29 Z" fill="#27496D" stroke="#121C26" stroke-width="2"/>
+        <!-- Water drop emblem on plumber cap -->
+        <path d="M55 12 C55 12 60 18 60 21 C60 23.8 57.8 25.8 55 25.8 C52.2 25.8 50 23.8 50 21 C50 18 55 12 55 12 Z" fill="url(#hmDrop)" stroke="#FFFFFF" stroke-width="1.1"/>
+        <!-- Happy Eyes -->
+        <g class="hm-eyes">
+          <ellipse cx="41" cy="67" rx="5.2" ry="6" fill="#121C26"/>
+          <circle cx="42.8" cy="65" r="2" fill="#FFFFFF"/>
+          <ellipse cx="69" cy="67" rx="5.2" ry="6" fill="#121C26"/>
+          <circle cx="70.8" cy="65" r="2" fill="#FFFFFF"/>
+        </g>
+        <!-- Rosy cheeks -->
+        <ellipse cx="32" cy="74" rx="4.2" ry="2.5" fill="#F59E0B" opacity="0.35"/>
+        <ellipse cx="78" cy="74" rx="4.2" ry="2.5" fill="#F59E0B" opacity="0.35"/>
+        <!-- Big friendly smile / door -->
+        <path d="M44 77 Q55 88 66 77" fill="none" stroke="#121C26" stroke-width="3" stroke-linecap="round"/>
+        <!-- Cute navy door bow-tie accent at bottom -->
+        <path d="M48 92 L62 92 L62 103 L48 103 Z" fill="#1E3A5F" stroke="#121C26" stroke-width="2"/>
+        <circle cx="58.5" cy="98" r="1.4" fill="#DE9D3D"/>
+        <!-- Little plumber wrench tucked on the side -->
+        <g class="hm-wrench" transform="translate(83,75) rotate(22)">
+          <rect x="-3" y="-12" width="6" height="22" rx="3" fill="#94A3B8" stroke="#121C26" stroke-width="1.8"/>
+          <circle cx="0" cy="-14" r="6" fill="#CBD5E1" stroke="#121C26" stroke-width="1.8"/>
+          <rect x="-2.4" y="-20" width="4.8" height="6.5" fill="#121C26"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Top Utility + Brand Header -->
+  <header class="site-header" id="top">
+    <div class="header-top">
+      <div class="container header-top-inner">
+        <a href="tel:3609546893" class="header-phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>(360) 954-6893</span>
+          <small class="header-hrs">Mon–Fri, 8am–5pm</small>
+        </a>
+
+        <a href="#top" class="brand-logo" aria-label="RJ Plumbing Services Home">
+          <img src="assets/logo.png" alt="RJ Plumbing Services logo" width="248" height="96">
+        </a>
+
+        <div class="header-actions">
+          <a href="#book" class="btn btn-navy btn-sm">Book Your Plumber</a>
+          <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+      <div class="container nav-inner">
+        <a href="#services" data-filter="all">Plumbing Repair</a>
+        <a href="#services" data-filter="hotwater">Water Line &amp; Repiping</a>
+        <a href="#services" data-filter="drains">Sewer &amp; Drain</a>
+        <a href="#services" data-filter="hotwater">Water Heater Services</a>
+        <a href="#services" data-filter="fixtures">Water Treatment</a>
+        <a href="#problem-finder">Quick Troubleshooter</a>
+        <a href="#service-area">Service Area</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faqs">FAQs</a>
+      </div>
+      <!-- Animated Water-Wave Scroll Progress Bar -->
+      <div class="scroll-water-track" aria-hidden="true">
+        <div class="scroll-water-fill" id="scroll-water-fill"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" data-section-name="Your home's in good hands!" data-section-id="hero">
+      <div class="hero-bg" style="background-image: url('assets/hero-van.jpg');" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-content reveal">
+          <span class="eyebrow">YOUR HOME'S IN GOOD HANDS</span>
+          <h1>Friendly, Local Plumbers in Vancouver</h1>
+          <p class="hero-sub">From leaky faucets to water heaters that quit, we keep homes running across Clark and Cowlitz Counties.</p>
+          <div class="hero-ctas">
+            <a href="#book" class="btn btn-gold btn-lg">Book Your Plumber</a>
+            <a href="#reviews" class="btn btn-outline-white btn-lg">Hear It from Your Neighbors</a>
+          </div>
+          <p class="hero-call-note">
+            Or call <a href="tel:3609546893">(360) 954-6893</a> &middot; Mon–Fri, 8am–5pm
+          </p>
+        </div>
+
+        <div class="hero-scroll-hint" aria-hidden="true">
+          <span>Scroll to follow our house mascot</span>
+          <div class="scroll-drop"></div>
+        </div>
+      </div>
+      <!-- Soft Animated Water Wave Divider -->
+      <div class="wave-divider wave-hero" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path d="M0,36 C240,72 480,0 720,36 C960,72 1200,10 1440,36 L1440,70 L0,70 Z" fill="#121C26"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Trust Pillars Strip -->
+    <section class="trust-bar" data-section-name="Licensed, bonded & local in Clark County!" data-section-id="trust">
+      <div class="container trust-grid">
+        <div class="trust-item reveal" style="--delay: 0ms">
+          <div class="trust-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>Licensed, Bonded &amp; Insured</h3>
+            <p>WA Plumbing Contractor RJPLUPS797M8</p>
+          </div>
+        </div>
+
+        <div class="trust-item reveal" style="--delay: 70ms">
+          <div class="trust-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h3>Mon–Fri, 8am–5pm</h3>
+            <p><a href="tel:3609546893">Call (360) 954-6893</a></p>
+          </div>
+        </div>
+
+        <div class="trust-item reveal" style="--delay: 140ms">
+          <div class="trust-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <h3>Always Friendly &amp; Respectful</h3>
+            <p>We look after your home like our own</p>
+          </div>
+        </div>
+
+        <div class="trust-item reveal" style="--delay: 210ms">
+          <div class="trust-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <h3>Highly Rated by Your Neighbors</h3>
+            <p>Trusted across Clark County</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about" data-section-name="Homes only, always — never a call center!" data-section-id="about">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="photo-frame">
+            <img src="assets/img-plumber-1.jpg" alt="Local residential plumber inspecting home water filtration and piping" loading="lazy">
+            <div class="photo-badge">
+              <span class="badge-dot"></span>
+              Family-Owned in Vancouver, WA
+            </div>
+          </div>
+        </div>
+
+        <div class="about-copy reveal" style="--delay: 100ms">
+          <span class="section-kicker">ABOUT RJ PLUMBING SERVICES</span>
+          <h2>Honest Plumbing, Done Right</h2>
+          <p>When the water heater gives out before your morning shower or the kitchen sink won't drain the night before a family dinner, you don't want a call center. You want someone local who picks up, shows up, and knows what they're doing.</p>
+          <p>RJ Plumbing Services is a family-owned company based in Vancouver, and we only work on homes. We spend every day in houses like yours, so we know how to work around your family, your schedule, and your space, and we treat it all with care.</p>
+          <p>When we come out, we show up on time, look things over, and explain what we found in plain English before we touch anything. You’ll get a clear quote up front, and that’s the price you pay.</p>
+          <p>Whether it’s a dripping faucet, a water heater that quit on a Monday morning, or a drain that keeps backing up, we’ll fix it right and leave the place cleaner than we found it.</p>
+          <div class="about-actions">
+            <a href="#why-rj" class="btn btn-navy">Meet the Team &rarr;</a>
+            <a href="tel:3609546893" class="link-phone">Call (360) 954-6893</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Services Section -->
+    <section class="section services-section" id="services" data-section-name="Explore our home plumbing services!" data-section-id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">WHAT WE DO</span>
+          <h2>Home Plumbing Services in Clark County</h2>
+          <p>Here's what we help Clark County homeowners with most. Pick a category or click any service to learn more, or give us a call and we'll point you in the right direction.</p>
+        </div>
+
+        <!-- Interactive Category Tabs -->
+        <div class="service-tabs reveal" role="tablist" aria-label="Filter plumbing services">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-cat="all">All Services (8)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-cat="hotwater">Water Heaters &amp; Pipes</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-cat="drains">Drains &amp; Sewers</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-cat="fixtures">Fixtures &amp; Water Quality</button>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <article class="service-card reveal" data-cat="hotwater">
+            <div class="service-img-wrap">
+              <img src="assets/img-plumber-1.jpg" alt="Water Heater Services" loading="lazy">
+              <span class="service-tag">Hot Water</span>
+            </div>
+            <div class="service-body">
+              <h3>Water Heater Services</h3>
+              <p>Tank or tankless, gas or electric, we repair, maintain and replace them all. If you're out of hot water or it's running short, we'll find out why.</p>
+              <div class="service-more" hidden>
+                <ul>
+                  <li>Water heater repair &amp; diagnostics</li>
+                  <li>Tank &amp; tankless water heater replacement</li>
+                  <li>Clear up-front quote before work starts</li>
+                </ul>
+              </div>
+              <div class="service-foot">
+                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
+                <a href="#book" class="service-book" data-service="Water Heater Services">Book &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-cat="drains">
+            <div class="service-img-wrap">
+              <img src="assets/img-plumber-2.jpg" alt="Drain Cleaning" loading="lazy">
+              <span class="service-tag">Drains</span>
+            </div>
+            <div class="service-body">
+              <h3>Drain Cleaning</h3>
+              <p>Slow sinks, clogged tubs and backed-up floor drains, cleared without the guesswork. We find what's causing the clog so it doesn't come right back.</p>
+              <div class="service-more" hidden>
+                <ul>
+                  <li>Kitchen sinks, showers, tubs &amp; floor drains</li>
+                  <li>Root-cause troubleshooting so clogs stay gone</li>
+                  <li>Clean workspace guarantee when we finish</li>
+                </ul>
+              </div>
+              <div class="service-foot">
+                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
+                <a href="#book" class="service-book" data-service="Drain Cleaning">Book &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-cat="drains">
+            <div class="service-img-wrap">
+              <img src="assets/img-plumber-4.jpg" alt="Sewer & Main Line Repair" loading="lazy">
+              <span class="service-tag">Sewer &amp; Main</span>
+            </div>
+            <div class="service-body">
+              <h3>Sewer &amp; Main Line Repair</h3>
+              <p>From the foundation to the city main, we clean, repair and replace the pipes that carry wastewater away from your home. We'll show you what's wrong before we dig.</p>
+              <div class="service-more" hidden>
+                <ul>
+                  <li>Sewer line cleaning, repair &amp; replacement</li>
+                  <li>Main water line repair &amp; replacement</li>
+                  <li>Honest explanation before any digging begins</li>
+                </ul>
+              </div>
+              <div class="service-foot">
+                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
+                <a href="#book" class="service-book" data-service="Sewer & Main Line Repair">Book &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-cat="hotwater">
+            <div class="service-img-wrap">
+              <img src="assets/img-plumber-3.jpg" alt="Leak Detection & Repair" loading="lazy">
+              <span class="service-tag">Leaks</span>
+            </div>
+            <div class="service-body">
+              <h3>Leak Detection &amp; Repair</h3>
+              <p>A spiking water bill, a damp spot on the floor, the sound of running water when everything is off. We track down hidden leaks, including slab leaks, and fix them.</p>
+              <div class="service-more" hidden>
+                <ul>
+                  <li>Hidden pipe &amp; slab leak pinpointing</li>
+                  <li>Water line &amp; under-sink leak repairs</li>
+                  <li>Protect floors and walls from water damage</li>
+                </ul>
+              </div>
+              <div class="service-foot">
+                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
+                <a href="#book" class="service-book" data-service="Leak Detection & Repair">Book &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-cat="hotwater">
+            <div class="service-img-wrap">
+              <img src="assets/img-plumber-4.jpg" alt="Repiping & Remodels" loading="lazy">
+              <span class="service-tag">Repiping</span>
+            </div>
+            <div class="service-body">
+              <h3>Repiping &amp; Remodels</h3>
+              <p>Replace old, corroded pipes with modern PEX, or get the plumbing right for your bathroom or kitchen remodel.</p>
+              <div class="service-more" hidden>
+                <ul>
+                  <li>Whole-home PEX repiping</li>
+                  <li>Kitchen &amp; bathroom remodel plumbing</li>
+                  <li>Moving lines &amp; installing new rough-in valves</li>
+                </ul>
+              </div>
+              <div class="service-foot">
+                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
+                <a href="#book" class="service-book" data-service="Repiping & Remodels">Book &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-cat="fixtures">
+            <div class="service-img-wrap">
+              <img src="assets/img-plumber-3.jpg" alt="Faucets & Fixtures" loading="lazy">
+              <span class="service-tag">Fixtures</span>
+            </div>
+            <div class="service-body">
+              <h3>Faucets &amp; Fixtures</h3>
+              <p>Leaky faucets, wobbly toilets and worn-out shower valves, repaired or replaced with fixtures you'll love.</p>
+              <div class="service-more" hidden>
+                <ul>
+                  <li>Kitchen &amp; bath faucet repair or upgrade</li>
+                  <li>Toilet repairs, wax rings &amp; replacements</li>
+                  <li>Shower valves, spigots &amp; shut-off valves</li>
+                </ul>
+              </div>
+              <div class="service-foot">
+                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
+                <a href="#book" class="service-book" data-service="Faucets & Fixtures">Book &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-cat="fixtures">
+            <div class="service-img-wrap">
+              <img src="assets/img-plumber-1.jpg" alt="Water Softeners" loading="lazy">
+              <span class="service-tag">Water Quality</span>
+            </div>
+            <div class="service-body">
+              <h3>Water Softeners</h3>
+              <p>Hard water leaves spots, scale and dry skin behind. A whole-home softener protects your pipes and appliances.</p>
+              <div class="service-more" hidden>
+                <ul>
+                  <li>Whole-home water softener installation</li>
+                  <li>Water treatment to reduce scale buildup</li>
+                  <li>Longer life for water heaters &amp; fixtures</li>
+                </ul>
+              </div>
+              <div class="service-foot">
+                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
+                <a href="#book" class="service-book" data-service="Water Softeners">Book &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-cat="fixtures">
+            <div class="service-img-wrap">
+              <img src="assets/img-plumber-2.jpg" alt="Garbage Disposals" loading="lazy">
+              <span class="service-tag">Kitchen</span>
+            </div>
+            <div class="service-body">
+              <h3>Garbage Disposals</h3>
+              <p>Jammed, humming or leaking? We repair and install disposals so your kitchen keeps moving.</p>
+              <div class="service-more" hidden>
+                <ul>
+                  <li>Jammed, leaking or humming disposal repair</li>
+                  <li>Quiet, durable replacement installations</li>
+                  <li>Under-sink trap &amp; drain connection check</li>
+                </ul>
+              </div>
+              <div class="service-foot">
+                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
+                <a href="#book" class="service-book" data-service="Garbage Disposals">Book &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Emergency Callout Banner -->
+        <div class="urgent-banner reveal">
+          <div class="urgent-icon" aria-hidden="true">💧</div>
+          <div class="urgent-text">
+            <strong>Burst pipe or overflowing toilet?</strong> Call <a href="tel:3609546893">(360) 954-6893</a> and we'll get to you as fast as we can during business hours, Mon–Fri, 8am–5pm.
+          </div>
+          <a href="tel:3609546893" class="btn btn-gold btn-sm">Urgent Call Now &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Homeowner Problem Finder -->
+    <section class="section finder-section" id="problem-finder" data-section-name="Tap a symptom — I'll point you right!" data-section-id="finder">
+      <div class="container">
+        <div class="finder-card reveal">
+          <div class="finder-left">
+            <span class="section-kicker kicker-light">INTERACTIVE HOME CHECK</span>
+            <h2>What's Going On in Your Home?</h2>
+            <p>Tap what you're noticing and see how RJ Plumbing Services can help — plus what to do right now while you wait.</p>
+
+            <div class="symptom-chips" id="symptom-chips" role="group" aria-label="Select a plumbing symptom">
+              <button type="button" class="chip active" data-symptom="hotwater">Out of hot water</button>
+              <button type="button" class="chip" data-symptom="drain">Slow or backed-up drain</button>
+              <button type="button" class="chip" data-symptom="leak">Spiking bill or damp spot</button>
+              <button type="button" class="chip" data-symptom="fixture">Dripping faucet or wobbly toilet</button>
+              <button type="button" class="chip" data-symptom="hardwater">Hard water spots &amp; scale</button>
+              <button type="button" class="chip" data-symptom="flooding">Active water leak right now</button>
+            </div>
+          </div>
+
+          <div class="finder-right" id="finder-result" aria-live="polite">
+            <span class="finder-badge" id="finder-badge">Recommended Service</span>
+            <h3 id="finder-title">Water Heater Services</h3>
+            <p id="finder-desc">Whether you have a tank or tankless unit, gas or electric, we inspect it, explain what's going on in plain English, and give you a clear up-front quote before touching anything.</p>
+            <div class="finder-tip">
+              <strong>Quick homeowner tip:</strong>
+              <span id="finder-tip-text">Check if the breaker tripped (electric) or pilot light is out (gas) — and if you see pooling water around the tank, turn off the cold-water shutoff valve on top.</span>
+            </div>
+            <div class="finder-actions">
+              <a href="#book" class="btn btn-gold" id="finder-book-btn" data-service="Water Heater Services">Request This Service</a>
+              <a href="tel:3609546893" class="btn btn-outline-white">Call (360) 954-6893</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose RJ -->
+    <section class="section why-section" id="why-rj" data-section-name="Regular people fixing regular homes!" data-section-id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">WHY HOMEOWNERS CHOOSE RJ</span>
+          <h2>Regular People Fixing Regular Homes</h2>
+          <p>We're a local family business, and our name is on every job. When you call, you're talking to the people who'll actually show up at your door.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card reveal" style="--delay: 0ms">
+            <div class="why-ico">🏠</div>
+            <h3>Homes Only, Always</h3>
+            <p>Houses are all we work on, so everything we know is about homes like yours.</p>
+          </div>
+          <div class="why-card reveal" style="--delay: 60ms">
+            <div class="why-ico">🤝</div>
+            <h3>Local and Family-Owned</h3>
+            <p>Our team lives and works in Clark County. You might see us at the grocery store, and we like it that way.</p>
+          </div>
+          <div class="why-card reveal" style="--delay: 120ms">
+            <div class="why-ico">💬</div>
+            <h3>Straight Answers, Fair Prices</h3>
+            <p>We explain the problem, walk you through your options, and quote it before any work starts. You only pay for what you actually need.</p>
+          </div>
+          <div class="why-card reveal" style="--delay: 180ms">
+            <div class="why-ico">✨</div>
+            <h3>Your Home, Our Care</h3>
+            <p>You're not just a job to us. You're a neighbor, and we look after your home the way we'd look after our own.</p>
+          </div>
+          <div class="why-card reveal" style="--delay: 240ms">
+            <div class="why-ico">🛡️</div>
+            <h3>Licensed, Bonded &amp; Insured</h3>
+            <p>Licensed in Washington (Plumbing Contractor RJPLUPS797M8), bonded, insured and BBB Accredited.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Process with Scroll-Filled Water Pipe -->
+    <section class="section process-section" id="process" data-section-name="4 easy steps — no call centers, no runaround!" data-section-id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">HOW IT WORKS</span>
+          <h2>Getting Help Is Easy</h2>
+          <p>Here's what happens when you call RJ. No call centers, no runaround.</p>
+        </div>
+
+        <div class="process-track" id="process-track">
+          <div class="process-pipe" aria-hidden="true">
+            <div class="process-pipe-fill" id="process-pipe-fill"></div>
+          </div>
+
+          <div class="process-grid">
+            <div class="step-card reveal" style="--delay: 0ms">
+              <div class="step-num">1</div>
+              <h3>Reach out.</h3>
+              <p>Call <a href="tel:3609546893">(360) 954-6893</a> or fill out our quick form. Tell us what's going on, even if it's just "there's a weird noise."</p>
+            </div>
+            <div class="step-card reveal" style="--delay: 90ms">
+              <div class="step-num">2</div>
+              <h3>We schedule a time that works.</h3>
+              <p>We'll set a time that fits your day and let you know who's coming.</p>
+            </div>
+            <div class="step-card reveal" style="--delay: 180ms">
+              <div class="step-num">3</div>
+              <h3>We find the problem and explain it.</h3>
+              <p>Your plumber looks things over, tells you what's wrong in plain words, and gives you a clear quote.</p>
+            </div>
+            <div class="step-card reveal" style="--delay: 270ms">
+              <div class="step-num">4</div>
+              <h3>We fix it and clean up.</h3>
+              <p>Once you say go, we get it done right and leave your home tidy.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-cta reveal">
+          <a href="#book" class="btn btn-gold btn-lg">Schedule Service Today &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Service Area Section -->
+    <section class="section area-section" id="service-area" data-section-name="Serving Vancouver, Clark & Cowlitz Counties!" data-section-id="area">
+      <div class="container area-grid">
+        <div class="area-copy reveal">
+          <span class="section-kicker">WHERE WE WORK</span>
+          <h2>Proudly Serving Vancouver &amp; Clark County</h2>
+          <p>We're based in Vancouver and work on homes throughout Clark County, from the farms out by Amboy and Yacolt to the neighborhoods of Vancouver, Camas and Washougal. If you're not sure we come out your way, just ask.</p>
+
+          <div class="area-group-label">Featured cities</div>
+          <div class="city-pills featured-pills" id="city-pills">
+            <button type="button" class="city-pill featured active" data-city="Vancouver">Vancouver</button>
+            <button type="button" class="city-pill featured" data-city="Battle Ground">Battle Ground</button>
+            <button type="button" class="city-pill featured" data-city="Ridgefield">Ridgefield</button>
+            <button type="button" class="city-pill featured" data-city="Woodland">Woodland</button>
+          </div>
+
+          <div class="area-group-label">Also serving</div>
+          <div class="city-pills">
+            <button type="button" class="city-pill" data-city="Camas">Camas</button>
+            <button type="button" class="city-pill" data-city="Washougal">Washougal</button>
+            <button type="button" class="city-pill" data-city="La Center">La Center</button>
+            <button type="button" class="city-pill" data-city="Brush Prairie">Brush Prairie</button>
+            <button type="button" class="city-pill" data-city="Hockinson">Hockinson</button>
+            <button type="button" class="city-pill" data-city="Salmon Creek">Salmon Creek</button>
+            <button type="button" class="city-pill" data-city="Hazel Dell">Hazel Dell</button>
+            <button type="button" class="city-pill" data-city="Felida">Felida</button>
+            <button type="button" class="city-pill" data-city="Orchards">Orchards</button>
+            <button type="button" class="city-pill" data-city="Amboy">Amboy</button>
+            <button type="button" class="city-pill" data-city="Yacolt">Yacolt</button>
+          </div>
+
+          <div class="city-status" id="city-status" aria-live="polite">
+            <span class="status-check">&#10003;</span>
+            <span><strong>Yes — we serve homes in Vancouver!</strong> Mon–Fri, 8am–5pm &middot; Call <a href="tel:3609546893">(360) 954-6893</a></span>
+          </div>
+        </div>
+
+        <div class="area-visual reveal" style="--delay: 120ms">
+          <div class="area-card-box">
+            <img src="assets/hero-van.jpg" alt="RJ Plumbing service van parked outside a local home" loading="lazy">
+            <div class="area-card-caption">
+              <strong>Clark &amp; Cowlitz County Homes</strong>
+              <span>Tap any community on the left to check coverage, or call (360) 954-6893.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Neighbor Reviews -->
+    <section class="section reviews-section" id="reviews" data-section-name="Hear what Clark County neighbors say!" data-section-id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">NEIGHBOR REVIEWS</span>
+          <h2>What Our Neighbors Are Saying</h2>
+          <p>Here’s what Clark County homeowners say about working with RJ.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal" style="--delay: 0ms">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>“I’ve had an excellent experience with RJ Plumbing. We had an issue with our toilet. A plumber was at our house promptly, did excellent work, and left the bathroom cleaner than he’d found it. The technician as well as the office staff were friendly and helpful. Great customer experience and will be using RJ for all of our future plumbing needs. Couldn’t recommend them enough!”</blockquote>
+            <footer>
+              <strong>Terrance</strong>
+              <span>Google Review</span>
+            </footer>
+          </article>
+
+          <article class="review-card reveal" style="--delay: 90ms">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>“If you need your water heater replaced, this is the company you want to go with I called five different plumbing services and RJ‘s plumbing was the least expensive and the turnaround time was incredible. They actually came out the same day even though I was only replacing my water heater due to its age. The customer service is excellent. I highly recommend them and Brandon who replaced my water heater was extremely knowledgeable and cleaned up everything from installing the water heater. You wouldn’t even know he’d been there other than the beautiful new hot water heater in place.”</blockquote>
+            <footer>
+              <strong>Tami M.</strong>
+              <span>Google Review</span>
+            </footer>
+          </article>
+
+          <article class="review-card reveal" style="--delay: 180ms">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>“Cody and his crew did an excellent job on replacing my 60 feet main water line to my house from the street in 5 hours. They showed up on time, answered my questions honestly. They were great communicators on what they were doing and the price was fair. They cleaned up after the job was done. I would definitely recommend them for future jobs.”</blockquote>
+            <footer>
+              <strong>Perry</strong>
+              <span>Google Review</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section faq-section" id="faqs" data-section-name="Got plumbing questions? Quick answers here!" data-section-id="faqs">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <span class="section-kicker">COMMON QUESTIONS</span>
+          <h2>Common Questions About RJ Plumbing Services</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary>What areas do you serve?</summary>
+            <div class="faq-body">
+              <p>We're based in Vancouver and serve homes throughout Clark County, including Vancouver, Ridgefield, Camas, Washougal, La Center and Brush Prairie, plus Woodland.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>What are your hours? Do you offer 24/7 emergency service?</summary>
+            <div class="faq-body">
+              <p>We're open Monday through Friday, 8am to 5pm. We don't offer 24/7 service, but if you have an urgent problem during business hours, call us and we'll get to you as quickly as we can. If water is flooding your home after hours, shut off your main water valve and call us first thing in the morning.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>Do you work on commercial buildings?</summary>
+            <div class="faq-body">
+              <p>No. We only work on homes. That focus lets us get really good at the plumbing problems homeowners deal with every day.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>How much will my plumbing repair cost?</summary>
+            <div class="faq-body">
+              <p>Every home and every problem is different, so we don't quote prices over the phone without seeing the job. We'll look things over, explain your options and give you a clear quote before any work begins.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>Are you licensed and insured?</summary>
+            <div class="faq-body">
+              <p>Yes. RJ Plumbing Services is licensed in Washington (Plumbing Contractor RJPLUPS797M8, Construction Contractor RJPLUPS803LT), bonded, insured and BBB Accredited.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>Can you help with a remodel?</summary>
+            <div class="faq-body">
+              <p>Yes. We handle the plumbing for bathroom and kitchen remodels, from moving lines to installing new fixtures.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA + Interactive Quick Request Preview -->
+    <section class="section book-section" id="book" data-section-name="Ready to book? We're one call away!" data-section-id="book">
+      <div class="container book-grid">
+        <div class="book-copy reveal">
+          <span class="section-kicker kicker-light">GET IN TOUCH</span>
+          <h2>Need a Plumber? Your Home's in Good Hands</h2>
+          <p>Whether it's a small leak or a big project, our family is here to help yours. Give us a call or book online and we'll take it from there.</p>
+          <div class="book-cta-row">
+            <a href="tel:3609546893" class="btn btn-gold btn-lg">Call (360) 954-6893</a>
+          </div>
+          <p class="book-hours">Mon–Fri, 8am–5pm &middot; Serving Vancouver &amp; Clark County</p>
+        </div>
+
+        <form class="book-form reveal" id="preview-book-form" style="--delay: 100ms">
+          <h3>Request Service</h3>
+          <div class="form-row">
+            <label for="req-name">Your Name</label>
+            <input id="req-name" name="name" type="text" placeholder="Jane Neighbor" required>
+          </div>
+          <div class="form-row two-col">
+            <div>
+              <label for="req-phone">Phone Number</label>
+              <input id="req-phone" name="phone" type="tel" placeholder="(360) 555-0199" required>
+            </div>
+            <div>
+              <label for="req-city">City</label>
+              <input id="req-city" name="city" type="text" value="Vancouver, WA">
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="req-service">What do you need help with?</label>
+            <select id="req-service" name="service">
+              <option>Water Heater Services</option>
+              <option>Drain Cleaning</option>
+              <option>Sewer &amp; Main Line Repair</option>
+              <option>Leak Detection &amp; Repair</option>
+              <option>Repiping &amp; Remodels</option>
+              <option>Faucets &amp; Fixtures</option>
+              <option>Water Softeners</option>
+              <option>Garbage Disposals</option>
+              <option>Not sure yet — weird noise or leak</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full">Schedule Service Today &rarr;</button>
+          <div class="form-thanks" id="form-thanks" hidden>
+            <strong>Preview mode:</strong> Looks great! On the live site this request goes straight to RJ Plumbing Services — or call <a href="tel:3609546893">(360) 954-6893</a>.
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Bottom Local Weather Band (Olive Branch Plumbing style, localized to Vancouver, WA) -->
+    <section class="wx" aria-label="Local weather" data-lat="45.6387" data-lon="-122.6615" data-section-name="Checking Vancouver weather for your pipes!" data-section-id="weather">
+      <div class="wx-in">
+        <div class="wx-now">
+          <span class="wx-k">Local weather</span>
+          <b class="wx-city">Vancouver, WA</b>
+          <div class="wx-cur">
+            <span class="wx-ico" aria-hidden="true">&#127777;&#65039;</span>
+            <span class="wx-temp">--&deg;</span>
+            <span class="wx-desc">Loading forecast&hellip;</span>
+          </div>
+        </div>
+        <div class="wx-days" aria-label="Next days"></div>
+        <div class="wx-cta">
+          <span class="wx-tip">Weather turning? Frozen pipes or heavy rain?</span>
+          <a href="tel:3609546893">Call (360) 954-6893</a>
+        </div>
+        <span class="wx-src">Forecast: National Weather Service</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="RJ Plumbing Services" width="190" height="74" loading="lazy">
+        <p>Family-owned residential plumbers in Vancouver, WA serving homes across Clark and Cowlitz Counties.</p>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-phone"><a href="tel:3609546893">(360) 954-6893</a> &middot; Mon–Fri, 8am–5pm</p>
+        <p class="footer-lic">WA Plumbing Contractor RJPLUPS797M8 &middot; Construction Contractor RJPLUPS803LT &middot; Bonded, Insured &amp; BBB Accredited</p>
+        <p class="footer-links">
+          <a href="#about">About</a> &middot;
+          <a href="#services">Services</a> &middot;
+          <a href="#service-area">Service Area</a> &middot;
+          <a href="#reviews">Reviews</a> &middot;
+          <a href="#faqs">FAQs</a> &middot;
+          <a href="#book">Contact</a>
+        </p>
+        <p class="footer-copy">&copy; 2026 All Rights Reserved | RJ Plumbing Services</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="preview-pill" aria-hidden="true">Unindexed Design Preview &middot; RJ Plumbing Services</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
