@@ -12,11 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
-  <canvas id="cursor-water-canvas" aria-hidden="true"></canvas>
-  <img id="beaver-cursor-el" src="assets/beaver-only-128.png?v=5" alt="" aria-hidden="true">
   <!-- Top Utility + Brand Header -->
   <header class="site-header" id="top">
     <div class="header-top">
@@ -753,8 +751,10 @@
 
   
 
+  <canvas id="cursor-water-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999"></canvas>
+  <img id="beaver-cursor-el" src="assets/beaver-only-128.png?v=6" alt="" aria-hidden="true" style="position:fixed;top:0;left:0;width:54px;height:54px;pointer-events:none;opacity:0;z-index:10000;transform:translate3d(-120px,-120px,0)">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

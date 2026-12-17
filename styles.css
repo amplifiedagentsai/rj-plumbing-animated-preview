@@ -1005,7 +1005,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 @media (pointer: fine) {
   html, body {
-    cursor: url('assets/beaver-only-32.png?v=5') 5 17, auto;
+    cursor: url('assets/beaver-only-32.png?v=6') 5 17, auto;
   }
   html.beaver-cursor-active,
   html.beaver-cursor-active body,
@@ -1247,7 +1247,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* ---------- Upgraded Header, Standout Logo & Google Reviews Badge ---------- */
 .header-top {
-  padding: 12px 0;
+  padding: 8px 0;
   background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
   border-bottom: 1px solid #E6EEF5;
 }
@@ -1261,10 +1261,10 @@ img { max-width: 100%; height: auto; display: block; }
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  padding: 4px 10px 4px 0;
+  padding: 0 10px 0 0;
 }
 .brand-logo img {
-  height: 92px;
+  height: 84px;
   width: auto;
   filter: drop-shadow(0 4px 10px rgba(18, 28, 38, 0.14));
   transition: transform 0.2s ease;
