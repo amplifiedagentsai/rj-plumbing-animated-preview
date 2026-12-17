@@ -205,7 +205,7 @@
   var trailPoints = [];
   var droplets = [];
   var ripples = [];
-  var maxTrailPoints = 46;
+  var maxTrailPoints = 72;
   var targetX = W - 64;
   var targetY = H * 0.2;
   var curX = targetX;
@@ -289,9 +289,9 @@
             activeSectionId = id;
             var label = entry.target.getAttribute('data-section-name');
             if (window.scrollY > 120 && label) {
-              spawnRipple(curX, curY + 10, 52);
-              spawnDroplets(curX, curY + 6, 8, 1.3);
-              showMascotBubble(label, 2500);
+              if (mascotBubbleText) mascotBubbleText.textContent = label;
+              spawnRipple(curX, curY + 10, 54);
+              spawnDroplets(curX, curY + 6, 10, 1.4);
             }
           }
         }
@@ -327,7 +327,7 @@
     var isMobile = W <= 768;
     var rightBase = isMobile ? W - 34 : W - 64;
     var swayAmp = isMobile ? 6 : 20;
-    var minY = isMobile ? 132 : 168;
+    var minY = isMobile ? 148 : 215;
     var maxY = H - (isMobile ? 96 : 118);
 
     targetY = minY + progress * Math.max(100, maxY - minY);
@@ -343,10 +343,10 @@
   updateScrollTargets();
 
   /* Seed initial gentle water trail above mascot so it looks alive on first view */
-  for (var s = 0; s < 16; s++) {
+  for (var s = 0; s < 28; s++) {
     trailPoints.push({
-      x: targetX + Math.sin((16 - s) * 0.25) * 8,
-      y: targetY - (16 - s) * 9
+      x: targetX + Math.sin((28 - s) * 0.22) * 10,
+      y: targetY - (28 - s) * 6.5
     });
   }
 
@@ -372,8 +372,8 @@
     if (trailPoints.length > maxTrailPoints) trailPoints.shift();
     for (var i = 0; i < trailPoints.length - 1; i++) {
       var p = trailPoints[i];
-      p.y -= 1.55;
-      p.x += Math.sin(frame * 0.06 + i * 0.35) * 0.42;
+      p.y -= 2.75;
+      p.x += Math.sin(frame * 0.06 + i * 0.28) * 0.55;
     }
 
     if (frame % 7 === 0) {
