@@ -491,4 +491,174 @@
       window.addEventListener('load', function () { setTimeout(load, 800); });
     }
   })();
+
+  /* 9. Smooth Water Flow Trail Following the Beaver Mouse Cursor (desktop fine-pointer) */
+  (function () {
+    var canvas = document.getElementById('cursor-water-canvas');
+    if (!canvas) return;
+    var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fine || reduced) {
+      canvas.style.display = 'none';
+      return;
+    }
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var W = window.innerWidth;
+    var H = window.innerHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var points = [];
+    var droplets = [];
+    var ripples = [];
+    var lastX = null;
+    var lastY = null;
+    var MAX_AGE = 620; // ms before water trail fades smoothly
+
+    function spawnDrops(x, y, count, boost) {
+      for (var i = 0; i < count; i++) {
+        var ang = Math.random() * Math.PI * 2;
+        var spd = (0.5 + Math.random() * 1.9) * (boost || 1);
+        droplets.push({
+          x: x + (Math.random() - 0.5) * 10,
+          y: y + (Math.random() - 0.5) * 10,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd + 0.35,
+          r: 1.8 + Math.random() * (boost > 1 ? 3.4 : 2.5),
+          life: 1,
+          decay: 0.026 + Math.random() * 0.024,
+          bubble: Math.random() > 0.65
+        });
+      }
+      if (droplets.length > 90) droplets.splice(0, droplets.length - 90);
+    }
+
+    window.addEventListener('mousemove', function (e) {
+      var now = performance.now();
+      var x = e.clientX;
+      var y = e.clientY;
+      var dist = lastX === null ? 0 : Math.hypot(x - lastX, y - lastY);
+      lastX = x;
+      lastY = y;
+
+      // Offset stream origin slightly below-right of thumb hotspot so it flows smoothly out from behind the beaver
+      points.push({ x: x + 12, y: y + 10, t: now });
+      if (points.length > 42) points.shift();
+
+      if (dist > 6) {
+        spawnDrops(x + 12, y + 10, Math.min(3, Math.ceil(dist / 24)), 0.85);
+      }
+    }, { passive: true });
+
+    window.addEventListener('mousedown', function (e) {
+      var x = e.clientX + 6;
+      var y = e.clientY + 6;
+      ripples.push({ x: x, y: y, r: 6, maxR: 38, life: 1 });
+      spawnDrops(x, y, 10, 1.5);
+    }, { passive: true });
+
+    window.addEventListener('mouseleave', function () {
+      lastX = null;
+      lastY = null;
+    });
+
+    function render(now) {
+      ctx.clearRect(0, 0, W, H);
+
+      // Prune faded trail points
+      while (points.length && now - points[0].t > MAX_AGE) {
+        points.shift();
+      }
+
+      if (points.length > 2) {
+        var layers = [
+          { width: 20, color: 'rgba(14, 165, 233, 0.16)' },
+          { width: 12, color: 'rgba(2, 132, 199, 0.34)' },
+          { width: 6.5, color: 'rgba(56, 189, 248, 0.72)' },
+          { width: 2.4, color: 'rgba(224, 242, 254, 0.90)' }
+        ];
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        for (var l = 0; l < layers.length; l++) {
+          var layer = layers[l];
+          ctx.strokeStyle = layer.color;
+          for (var i = 1; i < points.length; i++) {
+            var p0 = points[i - 1];
+            var p1 = points[i];
+            var ageFrac = 1 - Math.min(1, (now - p1.t) / MAX_AGE);
+            var posFrac = i / points.length;
+            var alpha = ageFrac * posFrac;
+            if (alpha <= 0.01) continue;
+
+            ctx.globalAlpha = alpha;
+            ctx.lineWidth = Math.max(0.8, layer.width * posFrac * (0.35 + 0.65 * ageFrac));
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Click splash ripples
+      for (var r = ripples.length - 1; r >= 0; r--) {
+        var rp = ripples[r];
+        rp.r += (rp.maxR - rp.r) * 0.16 + 0.6;
+        rp.life -= 0.04;
+        if (rp.life <= 0) {
+          ripples.splice(r, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(56, 189, 248, ' + (rp.life * 0.7).toFixed(2) + ')';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      // Water droplets & tiny bubbles
+      for (var d = droplets.length - 1; d >= 0; d--) {
+        var dp = droplets[d];
+        dp.x += dp.vx;
+        dp.y += dp.vy;
+        dp.vy += dp.bubble ? -0.02 : 0.045;
+        dp.life -= dp.decay;
+        if (dp.life <= 0) {
+          droplets.splice(d, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(dp.x, dp.y, Math.max(0.6, dp.r * dp.life), 0, Math.PI * 2);
+        if (dp.bubble) {
+          ctx.strokeStyle = 'rgba(224, 242, 254, ' + (dp.life * 0.85).toFixed(2) + ')';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(56, 189, 248, ' + (dp.life * 0.82).toFixed(2) + ')';
+          ctx.fill();
+        }
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  })();
+
 })();
