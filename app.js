@@ -318,289 +318,37 @@
     bookForm.addEventListener('submit', function (e) {
       e.preventDefault();
       formThanks.hidden = false;
-      triggerMascotSplash("Request ready! We'll take great care of your home.");
     });
   }
 
-  /* 7. Scroll-Linked House Mascot + Animated Water Trail */
-  var canvas = document.getElementById('water-trail-canvas');
-  var ctx = canvas ? canvas.getContext('2d') : null;
-  var mascotWrap = document.getElementById('house-mascot-wrap');
-  var mascotBubbleText = document.querySelector('.mascot-bubble-text');
+  /* 7. Scroll Progress Bar, Subtle Hero Parallax & 4-Step Water Pipe Fill */
   var scrollWaterFill = document.getElementById('scroll-water-fill');
   var processTrack = document.getElementById('process-track');
   var processPipeFill = document.getElementById('process-pipe-fill');
   var heroBg = document.querySelector('.hero-bg');
 
-  var W = window.innerWidth;
-  var H = window.innerHeight;
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  function resizeCanvas() {
-    W = window.innerWidth;
-    H = window.innerHeight;
-    if (!canvas || !ctx) return;
-    canvas.width = Math.floor(W * dpr);
-    canvas.height = Math.floor(H * dpr);
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-
-  var trailPoints = [];
-  var droplets = [];
-  var ripples = [];
-  var maxTrailPoints = 72;
-  var targetX = W - 64;
-  var targetY = H * 0.2;
-  var curX = targetX;
-  var curY = targetY;
-  var lastScrollY = window.scrollY;
-  var scrollVel = 0;
-  var bubbleTimer = null;
-  var activeSectionId = '';
-
-  var funTips = [
-    "Your home's in good hands!",
-    'Homes only, always — never commercial!',
-    'Clear quote up front before we start.',
-    'Need a hand? Call (360) 954-6893!',
-    'Serving Vancouver & Clark County!',
-    'We leave your home cleaner than we found it!'
-  ];
-  var tipIdx = 0;
-
-  function showMascotBubble(msg, duration) {
-    if (!mascotWrap || !mascotBubbleText) return;
-    mascotBubbleText.textContent = msg;
-    mascotWrap.classList.add('show-bubble');
-    clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(function () {
-      mascotWrap.classList.remove('show-bubble');
-    }, duration || 3000);
-  }
-
-  function spawnDroplets(x, y, count, boost) {
-    for (var i = 0; i < count; i++) {
-      var angle = Math.random() * Math.PI * 2;
-      var spd = (0.7 + Math.random() * 2.2) * (boost || 1);
-      droplets.push({
-        x: x + (Math.random() - 0.5) * 18,
-        y: y + (Math.random() - 0.5) * 18,
-        vx: Math.cos(angle) * spd,
-        vy: Math.sin(angle) * spd - (boost > 1 ? 1.4 : 0.4),
-        r: 2.2 + Math.random() * (boost > 1 ? 4.4 : 3.2),
-        life: 1,
-        decay: 0.018 + Math.random() * 0.02,
-        isBubble: Math.random() > 0.62
-      });
-    }
-    if (droplets.length > 140) droplets.splice(0, droplets.length - 140);
-  }
-
-  function spawnRipple(x, y, maxR) {
-    ripples.push({ x: x, y: y, r: 10, maxR: maxR || 58, life: 1 });
-  }
-
-  function triggerMascotSplash(customMsg) {
-    if (!mascotWrap) return;
-    mascotWrap.classList.remove('splash-pop', 'ripple-active');
-    void mascotWrap.offsetWidth;
-    mascotWrap.classList.add('splash-pop', 'ripple-active');
-    spawnDroplets(curX, curY + 8, 22, 2.2);
-    spawnRipple(curX, curY + 8, 72);
-    var msg = customMsg || funTips[tipIdx++ % funTips.length];
-    showMascotBubble(msg, 3400);
-  }
-
-  if (mascotWrap) {
-    mascotWrap.addEventListener('click', function () { triggerMascotSplash(); });
-    mascotWrap.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        triggerMascotSplash();
-      }
-    });
-  }
-
-  /* Section observer to update mascot speech bubble & trigger gentle splash */
-  var sections = document.querySelectorAll('section[data-section-id]');
-  if ('IntersectionObserver' in window && sections.length) {
-    var secObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var id = entry.target.getAttribute('data-section-id');
-          if (id && id !== activeSectionId) {
-            activeSectionId = id;
-            var label = entry.target.getAttribute('data-section-name');
-            if (window.scrollY > 120 && label) {
-              if (mascotBubbleText) mascotBubbleText.textContent = label;
-              spawnRipple(curX, curY + 10, 54);
-              spawnDroplets(curX, curY + 6, 10, 1.4);
-            }
-          }
-        }
-      });
-    }, { threshold: 0.35 });
-    sections.forEach(function (s) { secObs.observe(s); });
-  }
-
-  function updateScrollTargets() {
+  function updateScrollEffects() {
+    var H = window.innerHeight;
     var docH = Math.max(1, document.documentElement.scrollHeight - H);
     var sy = window.scrollY;
     var progress = Math.min(1, Math.max(0, sy / docH));
-    scrollVel = sy - lastScrollY;
-    lastScrollY = sy;
 
     if (scrollWaterFill) {
       scrollWaterFill.style.width = (progress * 100).toFixed(2) + '%';
     }
-
-    /* Subtle hero parallax */
     if (heroBg && sy < 800) {
       heroBg.style.transform = 'scale(1.04) translate3d(0, ' + (sy * 0.14).toFixed(1) + 'px, 0)';
     }
-
-    /* Process water pipe fill */
     if (processTrack && processPipeFill) {
       var rect = processTrack.getBoundingClientRect();
       var pProg = Math.min(1, Math.max(0, (H * 0.78 - rect.top) / (rect.height + H * 0.25)));
       processPipeFill.style.width = (pProg * 100).toFixed(1) + '%';
     }
-
-    /* House mascot path in the right gutter — never blocks content */
-    var isMobile = W <= 768;
-    var rightBase = isMobile ? W - 34 : W - 64;
-    var swayAmp = isMobile ? 6 : 20;
-    var minY = isMobile ? 148 : 215;
-    var maxY = H - (isMobile ? 96 : 118);
-
-    targetY = minY + progress * Math.max(100, maxY - minY);
-    targetX = rightBase + Math.sin(progress * Math.PI * 5.5) * swayAmp;
-
-    var absV = Math.abs(scrollVel);
-    if (absV > 3) {
-      spawnDroplets(curX, curY + (scrollVel > 0 ? -18 : 18), Math.min(6, Math.ceil(absV / 14)), 1 + Math.min(1.2, absV / 45));
-    }
   }
 
-  window.addEventListener('scroll', updateScrollTargets, { passive: true });
-  updateScrollTargets();
-
-  /* Seed initial gentle water trail above mascot so it looks alive on first view */
-  for (var s = 0; s < 28; s++) {
-    trailPoints.push({
-      x: targetX + Math.sin((28 - s) * 0.22) * 10,
-      y: targetY - (28 - s) * 6.5
-    });
-  }
-
-  var frame = 0;
-  function tick() {
-    frame++;
-    curX += (targetX - curX) * 0.14;
-    curY += (targetY - curY) * 0.14;
-
-    var bobY = Math.sin(frame * 0.055) * 3.5;
-    var tilt = Math.max(-10, Math.min(10, (targetX - curX) * 0.35 + scrollVel * 0.06));
-    scrollVel *= 0.88;
-
-    if (mascotWrap) {
-      var hw = mascotWrap.offsetWidth / 2;
-      var hh = mascotWrap.offsetHeight / 2;
-      mascotWrap.style.transform =
-        'translate3d(' + (curX - hw).toFixed(1) + 'px, ' + (curY + bobY - hh).toFixed(1) + 'px, 0) rotate(' + tilt.toFixed(1) + 'deg)';
-    }
-
-    /* Record trail point & gently drift older points upward like flowing water behind him */
-    trailPoints.push({ x: curX, y: curY + bobY });
-    if (trailPoints.length > maxTrailPoints) trailPoints.shift();
-    for (var i = 0; i < trailPoints.length - 1; i++) {
-      var p = trailPoints[i];
-      p.y -= 2.75;
-      p.x += Math.sin(frame * 0.06 + i * 0.28) * 0.55;
-    }
-
-    if (frame % 7 === 0) {
-      spawnDroplets(curX, curY - 12, 1, 0.7);
-    }
-
-    /* Draw water trail ribbon, ripples & droplets */
-    if (ctx) {
-      ctx.clearRect(0, 0, W, H);
-
-      if (trailPoints.length > 3) {
-        var layers = [
-          { width: 28, color: 'rgba(14, 165, 233, 0.16)' },
-          { width: 16, color: 'rgba(2, 132, 199, 0.36)' },
-          { width: 9,  color: 'rgba(56, 189, 248, 0.78)' },
-          { width: 3.5, color: 'rgba(224, 242, 254, 0.92)' }
-        ];
-
-        layers.forEach(function (layer) {
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          for (var j = 1; j < trailPoints.length; j++) {
-            var frac = j / trailPoints.length;
-            var p0 = trailPoints[j - 1];
-            var p1 = trailPoints[j];
-            ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(p1.x, p1.y);
-            ctx.strokeStyle = layer.color;
-            ctx.globalAlpha = Math.pow(frac, 1.35);
-            ctx.lineWidth = Math.max(1, layer.width * (0.2 + 0.8 * frac));
-            ctx.stroke();
-          }
-        });
-        ctx.globalAlpha = 1;
-      }
-
-      /* Ripples */
-      for (var r = ripples.length - 1; r >= 0; r--) {
-        var rp = ripples[r];
-        rp.r += (rp.maxR - rp.r) * 0.08 + 0.7;
-        rp.life -= 0.025;
-        if (rp.life <= 0) {
-          ripples.splice(r, 1);
-          continue;
-        }
-        ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(56, 189, 248, ' + (rp.life * 0.7).toFixed(2) + ')';
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-      }
-
-      /* Droplets & Bubbles */
-      for (var d = droplets.length - 1; d >= 0; d--) {
-        var dp = droplets[d];
-        dp.x += dp.vx;
-        dp.y += dp.vy;
-        dp.vy += dp.isBubble ? -0.02 : 0.05;
-        dp.life -= dp.decay;
-        if (dp.life <= 0) {
-          droplets.splice(d, 1);
-          continue;
-        }
-        ctx.beginPath();
-        ctx.arc(dp.x, dp.y, dp.r * dp.life, 0, Math.PI * 2);
-        if (dp.isBubble) {
-          ctx.strokeStyle = 'rgba(224, 242, 254, ' + (dp.life * 0.85).toFixed(2) + ')';
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = 'rgba(56, 189, 248, ' + (dp.life * 0.82).toFixed(2) + ')';
-          ctx.fill();
-        }
-      }
-    }
-
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
+  window.addEventListener('scroll', updateScrollEffects, { passive: true });
+  window.addEventListener('resize', updateScrollEffects);
+  updateScrollEffects();
 
   /* 8. Bottom Local Weather Widget (Olive Branch Plumbing pattern, localized to Vancouver, WA) */
   (function () {
