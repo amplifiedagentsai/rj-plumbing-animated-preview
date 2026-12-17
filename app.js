@@ -492,14 +492,16 @@
     }
   })();
 
-  /* 9. Smooth Water Flow Trail Following the Beaver Mouse Cursor (desktop fine-pointer) */
+  /* 9. Retina Beaver-Only Cursor Follower + Water Flow Trail (desktop fine-pointer) */
   (function () {
     var canvas = document.getElementById('cursor-water-canvas');
-    if (!canvas) return;
+    var beaverEl = document.getElementById('beaver-cursor-el');
+    if (!canvas || !beaverEl) return;
     var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!fine || reduced) {
       canvas.style.display = 'none';
+      beaverEl.style.display = 'none';
       return;
     }
 
@@ -527,69 +529,101 @@
     var ripples = [];
     var lastX = null;
     var lastY = null;
-    var MAX_AGE = 620; // ms before water trail fades smoothly
+    var isHover = false;
+    var isOverInput = false;
+    var MAX_AGE = 640;
+    // Hotspot on beaver's raised thumb inside 54x54 element
+    var HOT_X = 9;
+    var HOT_Y = 28;
+    var INTERACTIVE_SEL = 'a, button, summary, [role="button"], .city-pill, .tab-btn, .chip, .leaflet-interactive, .leaflet-control-zoom a';
+    var INPUT_SEL = 'input, textarea, select';
+
+    function positionBeaver(x, y) {
+      var sc = isHover ? 1.12 : 1;
+      beaverEl.style.transform =
+        'translate3d(' + (x - HOT_X).toFixed(1) + 'px, ' + (y - HOT_Y).toFixed(1) + 'px, 0) scale(' + sc + ')';
+    }
 
     function spawnDrops(x, y, count, boost) {
       for (var i = 0; i < count; i++) {
         var ang = Math.random() * Math.PI * 2;
-        var spd = (0.5 + Math.random() * 1.9) * (boost || 1);
+        var spd = (0.55 + Math.random() * 2.0) * (boost || 1);
         droplets.push({
-          x: x + (Math.random() - 0.5) * 10,
-          y: y + (Math.random() - 0.5) * 10,
+          x: x + (Math.random() - 0.5) * 12,
+          y: y + (Math.random() - 0.5) * 12,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd + 0.35,
-          r: 1.8 + Math.random() * (boost > 1 ? 3.4 : 2.5),
+          r: 1.9 + Math.random() * (boost > 1 ? 3.5 : 2.6),
           life: 1,
-          decay: 0.026 + Math.random() * 0.024,
-          bubble: Math.random() > 0.65
+          decay: 0.025 + Math.random() * 0.022,
+          bubble: Math.random() > 0.62
         });
       }
-      if (droplets.length > 90) droplets.splice(0, droplets.length - 90);
+      if (droplets.length > 96) droplets.splice(0, droplets.length - 96);
     }
 
-    window.addEventListener('mousemove', function (e) {
+    function onMove(e) {
       var now = performance.now();
       var x = e.clientX;
       var y = e.clientY;
+      var target = e.target;
+
+      document.documentElement.classList.add('beaver-cursor-active');
+      isOverInput = Boolean(target && target.closest && target.closest(INPUT_SEL));
+      isHover = !isOverInput && Boolean(target && target.closest && target.closest(INTERACTIVE_SEL));
+
+      beaverEl.classList.toggle('visible', !isOverInput);
+      beaverEl.classList.toggle('is-hover', isHover);
+      positionBeaver(x, y);
+
       var dist = lastX === null ? 0 : Math.hypot(x - lastX, y - lastY);
       lastX = x;
       lastY = y;
 
-      // Offset stream origin slightly below-right of thumb hotspot so it flows smoothly out from behind the beaver
-      points.push({ x: x + 12, y: y + 10, t: now });
-      if (points.length > 42) points.shift();
-
-      if (dist > 6) {
-        spawnDrops(x + 12, y + 10, Math.min(3, Math.ceil(dist / 24)), 0.85);
+      if (!isOverInput) {
+        // Emit water flow directly behind the beaver's body
+        var wx = x + 18;
+        var wy = y + 6;
+        points.push({ x: wx, y: wy, t: now });
+        if (points.length > 44) points.shift();
+        if (dist > 5) {
+          spawnDrops(wx, wy, Math.min(3, Math.ceil(dist / 22)), 0.9);
+        }
       }
-    }, { passive: true });
+    }
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('mousemove', onMove, { passive: true });
 
     window.addEventListener('mousedown', function (e) {
-      var x = e.clientX + 6;
-      var y = e.clientY + 6;
-      ripples.push({ x: x, y: y, r: 6, maxR: 38, life: 1 });
-      spawnDrops(x, y, 10, 1.5);
+      if (isOverInput) return;
+      var x = e.clientX + 10;
+      var y = e.clientY + 4;
+      ripples.push({ x: x, y: y, r: 7, maxR: 42, life: 1 });
+      spawnDrops(x, y, 12, 1.6);
     }, { passive: true });
 
-    window.addEventListener('mouseleave', function () {
+    function hideBeaver() {
+      beaverEl.classList.remove('visible');
       lastX = null;
       lastY = null;
-    });
+    }
+    document.addEventListener('mouseleave', hideBeaver);
+    window.addEventListener('blur', hideBeaver);
 
     function render(now) {
       ctx.clearRect(0, 0, W, H);
 
-      // Prune faded trail points
       while (points.length && now - points[0].t > MAX_AGE) {
         points.shift();
       }
 
       if (points.length > 2) {
         var layers = [
-          { width: 20, color: 'rgba(14, 165, 233, 0.16)' },
-          { width: 12, color: 'rgba(2, 132, 199, 0.34)' },
-          { width: 6.5, color: 'rgba(56, 189, 248, 0.72)' },
-          { width: 2.4, color: 'rgba(224, 242, 254, 0.90)' }
+          { width: 22, color: 'rgba(14, 165, 233, 0.17)' },
+          { width: 13, color: 'rgba(2, 132, 199, 0.36)' },
+          { width: 7,  color: 'rgba(56, 189, 248, 0.76)' },
+          { width: 2.6, color: 'rgba(224, 242, 254, 0.92)' }
         ];
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
@@ -616,23 +650,21 @@
         ctx.globalAlpha = 1;
       }
 
-      // Click splash ripples
       for (var r = ripples.length - 1; r >= 0; r--) {
         var rp = ripples[r];
         rp.r += (rp.maxR - rp.r) * 0.16 + 0.6;
-        rp.life -= 0.04;
+        rp.life -= 0.038;
         if (rp.life <= 0) {
           ripples.splice(r, 1);
           continue;
         }
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(56, 189, 248, ' + (rp.life * 0.7).toFixed(2) + ')';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(56, 189, 248, ' + (rp.life * 0.72).toFixed(2) + ')';
+        ctx.lineWidth = 2.2;
         ctx.stroke();
       }
 
-      // Water droplets & tiny bubbles
       for (var d = droplets.length - 1; d >= 0; d--) {
         var dp = droplets[d];
         dp.x += dp.vx;
@@ -650,7 +682,7 @@
           ctx.lineWidth = 1.2;
           ctx.stroke();
         } else {
-          ctx.fillStyle = 'rgba(56, 189, 248, ' + (dp.life * 0.82).toFixed(2) + ')';
+          ctx.fillStyle = 'rgba(56, 189, 248, ' + (dp.life * 0.85).toFixed(2) + ')';
           ctx.fill();
         }
       }
@@ -660,5 +692,4 @@
 
     requestAnimationFrame(render);
   })();
-
 })();

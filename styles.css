@@ -999,17 +999,55 @@ img { max-width: 100%; height: auto; display: block; }
   .scroll-drop, .hm-eyes { animation: none; }
 }
 
-/* ---------- Custom Logo Beaver Mouse Cursor (Desktop fine-pointer) ---------- */
+/* ---------- Bulletproof Retina Beaver-Only Mouse Cursor (Desktop fine-pointer) ---------- */
+#beaver-cursor-el {
+  display: none;
+}
 @media (pointer: fine) {
   html, body {
-    cursor: url('assets/beaver-cursor.png') 9 30, auto;
+    cursor: url('assets/beaver-only-32.png?v=5') 5 17, auto;
   }
-  a, button, summary, [role="button"], .city-pill, .tab-btn, .chip, .mascot-wrap,
-  .leaflet-interactive, .leaflet-control-zoom a {
-    cursor: url('assets/beaver-cursor-pointer.png') 9 30, pointer !important;
+  html.beaver-cursor-active,
+  html.beaver-cursor-active body,
+  html.beaver-cursor-active a,
+  html.beaver-cursor-active button,
+  html.beaver-cursor-active summary,
+  html.beaver-cursor-active [role="button"],
+  html.beaver-cursor-active .city-pill,
+  html.beaver-cursor-active .tab-btn,
+  html.beaver-cursor-active .chip,
+  html.beaver-cursor-active .leaflet-interactive,
+  html.beaver-cursor-active .leaflet-control-zoom a,
+  html.beaver-cursor-active .leaflet-container {
+    cursor: none !important;
   }
-  input, textarea {
-    cursor: text;
+  html.beaver-cursor-active input,
+  html.beaver-cursor-active textarea {
+    cursor: text !important;
+  }
+  html.beaver-cursor-active select {
+    cursor: pointer !important;
+  }
+  #beaver-cursor-el {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 54px;
+    height: 54px;
+    pointer-events: none;
+    z-index: 10000;
+    will-change: transform, opacity;
+    transform: translate3d(-120px, -120px, 0);
+    opacity: 0;
+    filter: drop-shadow(0 4px 8px rgba(18, 28, 38, 0.34));
+    transition: opacity 0.14s ease, filter 0.16s ease;
+  }
+  #beaver-cursor-el.visible {
+    opacity: 1;
+  }
+  #beaver-cursor-el.is-hover {
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.9)) drop-shadow(0 4px 10px rgba(18, 28, 38, 0.38));
   }
 }
 
@@ -1481,5 +1519,5 @@ img { max-width: 100%; height: auto; display: block; }
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 60;
+  z-index: 9999;
 }
