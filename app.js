@@ -702,118 +702,137 @@
   })();
 
 
-  /* 3D Perspective Coverflow Services Showcase (v11) */
-  (function initServicesCoverflow() {
-    var shell = document.getElementById('services-coverflow');
-    if (!shell) return;
-    var cards = Array.prototype.slice.call(shell.querySelectorAll('.cf-card'));
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.cf-tab'));
-    var dots = Array.prototype.slice.call(document.querySelectorAll('.cf-dot'));
-    var prevBtn = document.getElementById('cf-prev');
-    var nextBtn = document.getElementById('cf-next');
-    var total = cards.length;
-    if (!total) return;
+  /* Split Spotlight Services Controller (v12) */
+  (function initServicesSpotlight() {
+    var root = document.getElementById('services-spotlight');
+    if (!root) return;
+    var items = Array.prototype.slice.call(root.querySelectorAll('.sp-item'));
+    var card = document.getElementById('sp-card');
+    var imgEl = document.getElementById('sp-img');
+    var badgeEl = document.getElementById('sp-badge');
+    var titleEl = document.getElementById('sp-title');
+    var descEl = document.getElementById('sp-desc');
+    var warnEl = document.getElementById('sp-warn-text');
+    var bookBtn = document.getElementById('sp-book-btn');
+
+    var pillars = [
+      {
+        img: 'assets/pnw-water-heater.jpg?v=12',
+        alt: 'Local Vancouver plumber servicing a residential tankless and tank water heater',
+        badge: 'Hot Water Specialists',
+        title: 'Water Heaters (Tank & Tankless)',
+        desc: 'Repair, maintenance, and full replacement for gas, electric, tank, and tankless water heaters—sized right for your household with clean seismic strapping, expansion tanks, and upfront pricing.',
+        warn: 'Lukewarm showers, rumbling noises, or rusty water—aging tank heaters often fail suddenly and can flood garages or utility rooms.',
+        service: 'Water Heater Services'
+      },
+      {
+        img: 'assets/pnw-drain-kitchen.jpg?v=12',
+        alt: 'Clean Pacific Northwest kitchen sink and residential drain plumbing',
+        badge: 'Drains & Sewer Lines',
+        title: 'Drain Cleaning & Sewer Lines',
+        desc: 'Tough kitchen, bath, and main sewer line clogs cleared properly—plus camera inspections, root clearing, and underground trenching so backups stay gone.',
+        warn: 'Gurgling toilets, slow tubs, or multiple drains backing up at once—these are early warnings of a main-line blockage.',
+        service: 'Drain Cleaning'
+      },
+      {
+        img: 'assets/pnw-repipe-copper.jpg?v=12',
+        alt: 'Clean copper and PEX residential water lines installed in a Vancouver home',
+        badge: 'Leaks & Repiping',
+        title: 'Leak Detection & Whole-Home Repiping',
+        desc: 'Pinpoint hidden slab, wall, and crawlspace leaks without tearing up your home, and upgrade aging pipes to clean PEX or soldered copper—plus shower valves and remodel rough-ins.',
+        warn: 'An unexplained jump in your water bill, damp baseboards, or low pressure—hidden leaks quietly damage subfloors and framing.',
+        service: 'Leak Detection & Repair'
+      },
+      {
+        img: 'assets/pnw-bathroom-fixture.jpg?v=12',
+        alt: 'Modern Pacific Northwest bathroom vanity and quality brushed-nickel fixtures',
+        badge: 'Fixtures & Water Filtration',
+        title: 'Fixtures, Disposals & Water Filtration',
+        desc: 'Running toilets, dripping faucets, pedestal sinks, garbage disposals, and whole-home sediment filters or water softeners installed cleanly with zero mess left behind.',
+        warn: 'Constant dripping, mineral scale buildup, or a jamming disposal—small fixture issues waste hundreds of gallons and can leak under cabinets.',
+        service: 'Faucets & Fixtures'
+      }
+    ];
 
     var active = 0;
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var swapTimer = null;
 
-    function resetTilt(card) {
-      card.classList.remove('is-tilting');
-      card.style.setProperty('--tilt-x', '0deg');
-      card.style.setProperty('--tilt-y', '0deg');
+    function selectPillar(idx) {
+      if (idx < 0 || idx >= pillars.length || idx === active) return;
+      active = idx;
+      var data = pillars[idx];
+
+      items.forEach(function (btn, i) {
+        var cur = i === idx;
+        btn.classList.toggle('active', cur);
+        btn.setAttribute('aria-selected', String(cur));
+      });
+
+      if (card) card.classList.add('is-swapping');
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(function () {
+        if (imgEl) { imgEl.src = data.img; imgEl.alt = data.alt; }
+        if (badgeEl) badgeEl.textContent = data.badge;
+        if (titleEl) titleEl.textContent = data.title;
+        if (descEl) descEl.textContent = data.desc;
+        if (warnEl) warnEl.textContent = data.warn;
+        if (bookBtn) bookBtn.setAttribute('data-service', data.service);
+        if (card) card.classList.remove('is-swapping');
+      }, 110);
     }
 
-    function render(idx) {
-      active = ((idx % total) + total) % total;
-      var prevIdx = (active - 1 + total) % total;
-      var nextIdx = (active + 1) % total;
-
-      cards.forEach(function (card, i) {
-        resetTilt(card);
-        if (i === active) {
-          card.setAttribute('data-pos', 'center');
-          card.setAttribute('aria-hidden', 'false');
-        } else if (i === prevIdx) {
-          card.setAttribute('data-pos', 'prev');
-          card.setAttribute('aria-hidden', 'true');
-        } else if (i === nextIdx) {
-          card.setAttribute('data-pos', 'next');
-          card.setAttribute('aria-hidden', 'true');
-        } else {
-          card.setAttribute('data-pos', 'back');
-          card.setAttribute('aria-hidden', 'true');
-        }
-      });
-
-      tabs.forEach(function (tab, i) {
-        var isCur = i === active;
-        tab.classList.toggle('active', isCur);
-        tab.setAttribute('aria-selected', String(isCur));
-      });
-      dots.forEach(function (dot, i) {
-        dot.classList.toggle('active', i === active);
-      });
-    }
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        render(parseInt(tab.getAttribute('data-cf-idx'), 10) || 0);
-      });
-    });
-    dots.forEach(function (dot) {
-      dot.addEventListener('click', function () {
-        render(parseInt(dot.getAttribute('data-cf-idx'), 10) || 0);
-      });
-    });
-    if (prevBtn) prevBtn.addEventListener('click', function () { render(active - 1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { render(active + 1); });
-
-    cards.forEach(function (card, i) {
-      card.addEventListener('click', function (e) {
-        if (i !== active) {
+    items.forEach(function (btn, i) {
+      btn.addEventListener('click', function () { selectPillar(i); });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
           e.preventDefault();
-          render(i);
+          var next = (i + 1) % items.length;
+          items[next].focus();
+          selectPillar(next);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var prev = (i - 1 + items.length) % items.length;
+          items[prev].focus();
+          selectPillar(prev);
         }
       });
+    });
+  })();
 
-      if (!reduced) {
-        card.addEventListener('pointermove', function (e) {
-          if (e.pointerType !== 'mouse' || i !== active) return;
-          var rect = card.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          var nx = (e.clientX - rect.left) / rect.width;
-          var ny = (e.clientY - rect.top) / rect.height;
-          var tiltY = ((nx - 0.5) * 9.5).toFixed(2) + 'deg';
-          var tiltX = ((0.5 - ny) * 8.0).toFixed(2) + 'deg';
-          card.classList.add('is-tilting');
-          card.style.setProperty('--tilt-x', tiltX);
-          card.style.setProperty('--tilt-y', tiltY);
-          card.style.setProperty('--sheen-x', (nx * 100).toFixed(1) + '%');
-          card.style.setProperty('--sheen-y', (ny * 100).toFixed(1) + '%');
-        });
-        card.addEventListener('pointerleave', function () {
-          resetTilt(card);
-        });
-      }
+  /* Real Work Craftsmanship Gallery Lightbox (v12) */
+  (function initWorkLightbox() {
+    var lb = document.getElementById('work-lightbox');
+    if (!lb) return;
+    var lbImg = document.getElementById('work-lightbox-img');
+    var lbCap = document.getElementById('work-lightbox-caption');
+    var triggers = document.querySelectorAll('[data-lightbox-src]');
+    var closers = lb.querySelectorAll('[data-lightbox-close]');
+    var lastFocus = null;
+
+    function closeLb() {
+      lb.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    triggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        lastFocus = btn;
+        var src = btn.getAttribute('data-lightbox-src') || '';
+        var title = btn.getAttribute('data-lightbox-title') || '';
+        if (lbImg) { lbImg.src = src; lbImg.alt = title; }
+        if (lbCap) lbCap.textContent = title;
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+      });
     });
 
-    shell.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); render(active - 1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); render(active + 1); }
+    closers.forEach(function (el) {
+      el.addEventListener('click', closeLb);
     });
-
-    var touchStartX = null;
-    shell.addEventListener('touchstart', function (e) {
-      if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-    shell.addEventListener('touchend', function (e) {
-      if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
-      var dx = e.changedTouches[0].clientX - touchStartX;
-      touchStartX = null;
-      if (Math.abs(dx) > 42) render(dx < 0 ? active + 1 : active - 1);
-    }, { passive: true });
-
-    render(0);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lb.hidden) closeLb();
+    });
   })();
 
 })();

@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=11b">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
   <!-- Top Utility + Brand Header -->
@@ -74,7 +74,7 @@
   <main>
     <!-- Hero Section -->
     <section class="hero" data-section-name="Your home's in good hands!" data-section-id="hero">
-      <div class="hero-bg" style="background-image: url('assets/pnw-hero.jpg?v=11');" aria-hidden="true"></div>
+      <div class="hero-bg" style="background-image: url('assets/pnw-hero.jpg?v=12');" aria-hidden="true"></div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-content reveal">
@@ -145,12 +145,18 @@
     <section class="section about-section" id="about" data-section-name="Homes only, always — never a call center!" data-section-id="about">
       <div class="container about-grid">
         <div class="about-media reveal">
-          <div class="photo-frame">
-            <img src="assets/pnw-about.jpg?v=11" alt="Local Vancouver plumber inspecting under-sink piping in a Pacific Northwest kitchen" loading="lazy">
-            <div class="photo-badge">
-              <span class="badge-dot"></span>
-              Family-Owned in Vancouver, WA
+          <div class="about-media-wrap">
+            <div class="photo-frame">
+              <img src="assets/pnw-about.jpg?v=12" alt="Local Vancouver plumber inspecting under-sink piping in a Pacific Northwest kitchen" loading="lazy">
+              <div class="photo-badge">
+                <span class="badge-dot"></span>
+                Family-Owned in Vancouver, WA
+              </div>
             </div>
+            <figure class="crew-inset">
+              <img src="assets/client-plumber-trench.jpg?v=12" alt="RJ Plumbing Services plumber completing an on-site concrete sewer line repair" loading="lazy">
+              <figcaption>Real RJ Crew</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -172,131 +178,96 @@
       </div>
     </section>
 
-    <!-- Interactive 3D Perspective Services Showcase -->
+    <!-- Split Spotlight Services + Also Handled Strip (v12) -->
     <section class="section services-section" id="services" data-section-name="Explore our home plumbing services!" data-section-id="services">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-kicker">WHAT WE DO</span>
           <h2>Home Plumbing Services in Clark County</h2>
-          <p>Four core areas we handle every day for Vancouver homeowners. Pick a service below or click a side card to explore—and call anytime if you aren't sure what you need.</p>
+          <p>Four core areas we handle every day for Vancouver homeowners. Select any service below to see what to watch for—or call us directly and we'll point you in the right direction.</p>
         </div>
 
-        <div class="cf-tabs reveal" role="tablist" aria-label="Choose a plumbing service">
-          <button class="cf-tab active" role="tab" aria-selected="true" data-cf-idx="0">Water Heaters</button>
-          <button class="cf-tab" role="tab" aria-selected="false" data-cf-idx="1">Drains &amp; Sewers</button>
-          <button class="cf-tab" role="tab" aria-selected="false" data-cf-idx="2">Leaks &amp; Repiping</button>
-          <button class="cf-tab" role="tab" aria-selected="false" data-cf-idx="3">Fixtures &amp; Softeners</button>
-        </div>
+        <div class="sp-grid reveal" id="services-spotlight">
+          <!-- Left Column: 4 Numbered Pillar Rows (all visible at once) -->
+          <div class="sp-nav" role="tablist" aria-label="Plumbing service categories" aria-orientation="vertical">
+            <button type="button" class="sp-item active" role="tab" aria-selected="true" aria-controls="sp-panel" data-sp-idx="0">
+              <span class="sp-num">01</span>
+              <span class="sp-copy">
+                <strong>Water Heaters (Tank &amp; Tankless)</strong>
+                <small>Repair, maintenance, and code-compliant replacements</small>
+              </span>
+              <span class="sp-arrow" aria-hidden="true">&rarr;</span>
+            </button>
 
-        <div class="cf-shell reveal" id="services-coverflow" tabindex="0" aria-roledescription="carousel" aria-label="RJ Plumbing Services 3D Showcase">
-          <button type="button" class="cf-arrow cf-prev" id="cf-prev" aria-label="Previous service">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
+            <button type="button" class="sp-item" role="tab" aria-selected="false" aria-controls="sp-panel" data-sp-idx="1">
+              <span class="sp-num">02</span>
+              <span class="sp-copy">
+                <strong>Drain Cleaning &amp; Sewer Lines</strong>
+                <small>Clogged drains, main lines, and underground trenching</small>
+              </span>
+              <span class="sp-arrow" aria-hidden="true">&rarr;</span>
+            </button>
 
-          <div class="cf-stage" id="cf-stage">
-            <!-- Card 0: Water Heaters -->
-            <article class="cf-card" data-cf-card="0" data-pos="center">
-              <div class="cf-sheen" aria-hidden="true"></div>
-              <div class="cf-media">
-                <img src="assets/pnw-water-heater.jpg?v=11" alt="Local Vancouver plumber servicing a residential tankless and tank water heater" loading="lazy">
-                <span class="cf-badge">Hot Water Specialists</span>
+            <button type="button" class="sp-item" role="tab" aria-selected="false" aria-controls="sp-panel" data-sp-idx="2">
+              <span class="sp-num">03</span>
+              <span class="sp-copy">
+                <strong>Leak Detection &amp; Whole-Home Repiping</strong>
+                <small>Pipe leaks, copper/PEX repipes, and shower rough-ins</small>
+              </span>
+              <span class="sp-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+
+            <button type="button" class="sp-item" role="tab" aria-selected="false" aria-controls="sp-panel" data-sp-idx="3">
+              <span class="sp-num">04</span>
+              <span class="sp-copy">
+                <strong>Fixtures, Disposals &amp; Water Filtration</strong>
+                <small>Faucets, pedestal sinks, disposals, and sediment filters</small>
+              </span>
+              <span class="sp-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <!-- Right Column: Live Spotlight Card -->
+          <div class="sp-stage" id="sp-panel" role="tabpanel" aria-live="polite">
+            <article class="sp-card" id="sp-card">
+              <div class="sp-media">
+                <img id="sp-img" src="assets/pnw-water-heater.jpg?v=12" alt="Local Vancouver plumber servicing a residential tankless and tank water heater" loading="lazy">
+                <span class="sp-badge" id="sp-badge">Hot Water Specialists</span>
               </div>
-              <div class="cf-body">
-                <h3>Water Heaters (Tank &amp; Tankless)</h3>
-                <p class="cf-desc">Repair, maintenance, and full replacement for gas, electric, tank, and tankless water heaters—sized right for your household with upfront pricing.</p>
-                <div class="cf-warn">
-                  <strong>Don't wait if you notice:</strong> Lukewarm showers, rumbling noises, or rusty water—aging tank heaters often fail suddenly and can flood garages or utility rooms.
+              <div class="sp-body">
+                <h3 id="sp-title">Water Heaters (Tank &amp; Tankless)</h3>
+                <p class="sp-desc" id="sp-desc">Repair, maintenance, and full replacement for gas, electric, tank, and tankless water heaters—sized right for your household with clean seismic strapping, expansion tanks, and upfront pricing.</p>
+                <div class="sp-warn">
+                  <strong>Don't wait if you notice:</strong> <span id="sp-warn-text">Lukewarm showers, rumbling noises, or rusty water—aging tank heaters often fail suddenly and can flood garages or utility rooms.</span>
                 </div>
-                <div class="cf-actions">
+                <div class="sp-actions">
                   <a href="tel:3609546893" class="btn btn-gold">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                     Call (360) 954-6893
                   </a>
-                  <a href="#book" class="btn btn-navy-soft" data-service="Water Heater Services">Schedule Service &rarr;</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 1: Drains & Sewer Lines -->
-            <article class="cf-card" data-cf-card="1" data-pos="next">
-              <div class="cf-sheen" aria-hidden="true"></div>
-              <div class="cf-media">
-                <img src="assets/pnw-drain-kitchen.jpg?v=11" alt="Clean Pacific Northwest kitchen sink and residential drain plumbing" loading="lazy">
-                <span class="cf-badge">Drains &amp; Sewer Lines</span>
-              </div>
-              <div class="cf-body">
-                <h3>Drain Cleaning &amp; Sewer Lines</h3>
-                <p class="cf-desc">Tough kitchen, bath, and main sewer line clogs cleared properly—plus camera inspections and root or line repairs so backups don't keep coming back.</p>
-                <div class="cf-warn">
-                  <strong>Don't wait if you notice:</strong> Gurgling toilets, slow tubs, or multiple drains backing up at once—these are early warnings of a main-line blockage.
-                </div>
-                <div class="cf-actions">
-                  <a href="tel:3609546893" class="btn btn-gold">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    Call (360) 954-6893
-                  </a>
-                  <a href="#book" class="btn btn-navy-soft" data-service="Drain Cleaning">Schedule Service &rarr;</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 2: Leaks & Whole-Home Repiping -->
-            <article class="cf-card" data-cf-card="2" data-pos="back">
-              <div class="cf-sheen" aria-hidden="true"></div>
-              <div class="cf-media">
-                <img src="assets/pnw-repipe-copper.jpg?v=11" alt="Clean copper and PEX residential water lines installed in a Vancouver home" loading="lazy">
-                <span class="cf-badge">Leaks &amp; Repiping</span>
-              </div>
-              <div class="cf-body">
-                <h3>Leak Detection &amp; Whole-Home Repiping</h3>
-                <p class="cf-desc">Pinpoint hidden slab, wall, and crawlspace leaks without tearing up your home, and upgrade aging galvanized or worn supply lines to clean PEX or copper.</p>
-                <div class="cf-warn">
-                  <strong>Don't wait if you notice:</strong> An unexplained jump in your water bill, damp baseboards, or low pressure—hidden leaks quietly damage subfloors and framing.
-                </div>
-                <div class="cf-actions">
-                  <a href="tel:3609546893" class="btn btn-gold">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    Call (360) 954-6893
-                  </a>
-                  <a href="#book" class="btn btn-navy-soft" data-service="Leak Detection &amp; Repair">Schedule Service &rarr;</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 3: Faucets, Fixtures, Disposals & Water Softeners -->
-            <article class="cf-card" data-cf-card="3" data-pos="prev">
-              <div class="cf-sheen" aria-hidden="true"></div>
-              <div class="cf-media">
-                <img src="assets/pnw-bathroom-fixture.jpg?v=11" alt="Modern Pacific Northwest bathroom vanity and quality brushed-nickel fixtures" loading="lazy">
-                <span class="cf-badge">Fixtures &amp; Water Quality</span>
-              </div>
-              <div class="cf-body">
-                <h3>Faucets, Fixtures, Disposals &amp; Water Softeners</h3>
-                <p class="cf-desc">Running toilets, dripping faucets, kitchen garbage disposals, bathroom fixture upgrades, and whole-home water softeners installed cleanly with zero mess left behind.</p>
-                <div class="cf-warn">
-                  <strong>Don't wait if you notice:</strong> Constant dripping, mineral scale buildup, or a jamming disposal—small fixture issues waste hundreds of gallons and can leak under cabinets.
-                </div>
-                <div class="cf-actions">
-                  <a href="tel:3609546893" class="btn btn-gold">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    Call (360) 954-6893
-                  </a>
-                  <a href="#book" class="btn btn-navy-soft" data-service="Faucets &amp; Fixtures">Schedule Service &rarr;</a>
+                  <a href="#book" class="btn btn-navy-soft" id="sp-book-btn" data-service="Water Heater Services">Schedule Service &rarr;</a>
                 </div>
               </div>
             </article>
           </div>
-
-          <button type="button" class="cf-arrow cf-next" id="cf-next" aria-label="Next service">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
         </div>
 
-        <div class="cf-dots" id="cf-dots" aria-label="Service slide indicators">
-          <button type="button" class="cf-dot active" data-cf-idx="0" aria-label="Show Water Heaters"></button>
-          <button type="button" class="cf-dot" data-cf-idx="1" aria-label="Show Drains and Sewer Lines"></button>
-          <button type="button" class="cf-dot" data-cf-idx="2" aria-label="Show Leak Detection and Repiping"></button>
-          <button type="button" class="cf-dot" data-cf-idx="3" aria-label="Show Faucets, Fixtures, Disposals and Water Softeners"></button>
+        <!-- Compact "Also Handled" Strip -->
+        <div class="also-handled-card reveal">
+          <div class="also-head">
+            <span class="also-kicker">MORE RESIDENTIAL PLUMBING WE HANDLE</span>
+            <p>Need something specific? If water flows through it in your home, we repair or install it.</p>
+          </div>
+          <ul class="also-grid">
+            <li><span class="also-chk" aria-hidden="true">&#10003;</span> Whole-Home Sediment Filters &amp; Softeners</li>
+            <li><span class="also-chk" aria-hidden="true">&#10003;</span> Concrete Slab &amp; Sewer Trenching</li>
+            <li><span class="also-chk" aria-hidden="true">&#10003;</span> Shower Valve &amp; Remodel Rough-Ins</li>
+            <li><span class="also-chk" aria-hidden="true">&#10003;</span> Hot-Water Recirculation Pumps</li>
+            <li><span class="also-chk" aria-hidden="true">&#10003;</span> Garbage Disposals &amp; Kitchen Sinks</li>
+            <li><span class="also-chk" aria-hidden="true">&#10003;</span> Toilet Repair &amp; Replacement</li>
+            <li><span class="also-chk" aria-hidden="true">&#10003;</span> Main Water Lines &amp; Shutoff Valves</li>
+            <li><span class="also-chk" aria-hidden="true">&#10003;</span> Outdoor Hose Bibs &amp; Freeze Protection</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -381,6 +352,59 @@
     </section>
 
     <!-- 4-Step Process with Scroll-Filled Water Pipe -->
+    <!-- Real Work from Local Homes Gallery (v12) -->
+    <section class="section work-section" id="recent-work" data-section-name="Real installations from Clark County homes!" data-section-id="recent-work">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">OUR CRAFTSMANSHIP</span>
+          <h2>Real Work from Local Homes</h2>
+          <p>Actual installations and repairs completed by our crew across Vancouver, Clark, and Cowlitz Counties. Click any photo to take a closer look.</p>
+        </div>
+
+        <div class="work-grid reveal">
+          <button type="button" class="work-card" data-lightbox-src="assets/client-pex-filter.jpg?v=12" data-lightbox-title="Whole-Home Sediment Filter &amp; PEX Manifold">
+            <img src="assets/client-pex-filter.jpg?v=12" alt="Whole-Home Sediment Filter and clean PEX Manifold installed by RJ Plumbing Services" loading="lazy">
+            <span class="work-cap">Whole-Home Sediment Filter &amp; PEX Manifold</span>
+          </button>
+
+          <button type="button" class="work-card" data-lightbox-src="assets/client-pedestal-sink.jpg?v=12" data-lightbox-title="Pedestal Sink &amp; Faucet Installation">
+            <img src="assets/client-pedestal-sink.jpg?v=12" alt="Crisp Pedestal Sink and Faucet Installation in a local Vancouver home" loading="lazy">
+            <span class="work-cap">Pedestal Sink &amp; Faucet Installation</span>
+          </button>
+
+          <button type="button" class="work-card" data-lightbox-src="assets/client-copper-recirc.jpg?v=12" data-lightbox-title="Soldered Copper &amp; Recirculation Pump">
+            <img src="assets/client-copper-recirc.jpg?v=12" alt="Clean Soldered Copper Piping and Hot-Water Recirculation Pump installation" loading="lazy">
+            <span class="work-cap">Soldered Copper &amp; Recirculation Pump</span>
+          </button>
+
+          <button type="button" class="work-card" data-lightbox-src="assets/client-slab-trench.jpg?v=12" data-lightbox-title="Underground ABS Drain &amp; Sewer Trenching">
+            <img src="assets/client-slab-trench.jpg?v=12" alt="Underground ABS Drain and Sewer Trenching completed by RJ Plumbing Services" loading="lazy">
+            <span class="work-cap">Underground ABS Drain &amp; Sewer Trenching</span>
+          </button>
+
+          <button type="button" class="work-card" data-lightbox-src="assets/client-shower-roughin.jpg?v=12" data-lightbox-title="In-Wall Shower Valve &amp; PEX Rough-In">
+            <img src="assets/client-shower-roughin.jpg?v=12" alt="In-Wall Shower Valve and PEX Rough-In for a local bathroom remodel" loading="lazy">
+            <span class="work-cap">In-Wall Shower Valve &amp; PEX Rough-In</span>
+          </button>
+
+          <button type="button" class="work-card" data-lightbox-src="assets/client-water-heater.jpg?v=12" data-lightbox-title="Seismic-Strapped Water Heater &amp; Expansion Tank">
+            <img src="assets/client-water-heater.jpg?v=12" alt="Code-compliant Seismic-Strapped Water Heater and Expansion Tank installation" loading="lazy">
+            <span class="work-cap">Seismic-Strapped Water Heater &amp; Expansion Tank</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal for Real Work Gallery -->
+    <div class="work-lightbox" id="work-lightbox" role="dialog" aria-modal="true" aria-labelledby="work-lightbox-caption" hidden>
+      <div class="work-lightbox-backdrop" data-lightbox-close></div>
+      <div class="work-lightbox-dialog">
+        <button type="button" class="work-lightbox-close" aria-label="Close photo preview" data-lightbox-close>&times;</button>
+        <img id="work-lightbox-img" src="" alt="">
+        <p id="work-lightbox-caption"></p>
+      </div>
+    </div>
+
     <section class="section process-section" id="process" data-section-name="4 easy steps — no call centers, no runaround!" data-section-id="process">
       <div class="container">
         <div class="section-head reveal">
@@ -676,7 +700,7 @@
       <div class="footer-grid">
         <div class="footer-col footer-brand-col">
           <a href="#top" class="footer-logo-card" aria-label="RJ Plumbing Services Home">
-            <img src="assets/logo-footer.png?v=11" alt="RJ Plumbing Services" width="260" height="100" loading="lazy">
+            <img src="assets/logo-footer.png?v=12" alt="RJ Plumbing Services" width="260" height="100" loading="lazy">
           </a>
           <p class="footer-about">Family-owned residential plumbers keeping homes running smoothly across Vancouver, Clark County, and Cowlitz County.</p>
           <div class="footer-trust-pills">
@@ -743,6 +767,6 @@
   <img id="beaver-cursor-el" src="assets/beaver-only-128.png?v=7" alt="" aria-hidden="true" style="position:fixed;top:0;left:0;width:54px;height:54px;pointer-events:none;z-index:10000;transform:translate3d(-120px,-120px,0)">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
