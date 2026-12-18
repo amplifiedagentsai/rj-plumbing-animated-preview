@@ -718,8 +718,8 @@
 
     var pillars = [
       {
-        img: 'assets/pnw-water-heater.jpg?v=13',
-        alt: 'Local Vancouver plumber servicing a residential tankless and tank water heater',
+        img: 'assets/pnw-water-heater.jpg?v=14',
+        alt: 'Realistic 50-gallon residential gas water heater with seismic straps, drain pan, and expansion tank',
         jobImg: 'assets/client-copper-recirc.jpg?v=13',
         jobAlt: 'Real RJ Plumbing Services soldered copper and recirculation pump installation',
         badge: 'Hot Water Specialists',
@@ -729,8 +729,8 @@
         service: 'Water Heater Services'
       },
       {
-        img: 'assets/pnw-drain-kitchen.jpg?v=13',
-        alt: 'Clean Pacific Northwest kitchen sink and residential drain plumbing',
+        img: 'assets/pnw-drain-sewer.jpg?v=14',
+        alt: 'Local Vancouver plumber clearing a residential outdoor sewer cleanout with a drain auger cable',
         jobImg: 'assets/client-slab-trench.jpg?v=13',
         jobAlt: 'Real RJ Plumbing Services underground ABS drain and sewer trenching',
         badge: 'Drains & Sewer Lines',
@@ -740,8 +740,8 @@
         service: 'Drain Cleaning'
       },
       {
-        img: 'assets/pnw-repipe-copper.jpg?v=13',
-        alt: 'Clean copper and PEX residential water lines installed in a Vancouver home',
+        img: 'assets/pnw-repipe-pex.jpg?v=14',
+        alt: 'Modern residential red and blue PEX supply lines and white PVC drain piping in wood framing',
         jobImg: 'assets/client-shower-roughin.jpg?v=13',
         jobAlt: 'Real RJ Plumbing Services in-wall copper and PEX shower valve rough-in',
         badge: 'Leaks & Repiping',
