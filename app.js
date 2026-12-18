@@ -226,6 +226,8 @@
     var tempEl = wx.querySelector('.wx-temp');
     var descEl = wx.querySelector('.wx-desc');
     var daysEl = wx.querySelector('.wx-days');
+    var tipEl = wx.querySelector('.wx-tip');
+    var icoEl = wx.querySelector('.wx-ico');
     function wxEmoji(text) {
       var t = (text || '').toLowerCase();
       if (t.indexOf('snow') !== -1 || t.indexOf('freez') !== -1) return '❄️';
@@ -243,6 +245,17 @@
         var cur = periods[0];
         if (tempEl) tempEl.textContent = cur.temperature + '°';
         if (descEl) descEl.textContent = cur.shortForecast;
+        if (icoEl) icoEl.textContent = wxEmoji(cur.shortForecast);
+        if (tipEl) {
+          var tLow = (cur.shortForecast || '').toLowerCase();
+          if (cur.temperature <= 34 || tLow.indexOf('freez') !== -1 || tLow.indexOf('snow') !== -1) {
+            tipEl.textContent = 'Freezing temps in Vancouver — disconnect hoses & protect exposed pipes!';
+          } else if (tLow.indexOf('rain') !== -1 || tLow.indexOf('shower') !== -1) {
+            tipEl.textContent = 'Wet Pacific NW weather — watch for slow drains & sewer line backups.';
+          } else {
+            tipEl.textContent = 'Mild Vancouver weather — great time to check your water heater & shutoff valves.';
+          }
+        }
         var dayCards = periods.filter(function (p) { return p.isDaytime; }).slice(0, 3);
         if (daysEl && dayCards.length) {
           daysEl.innerHTML = dayCards.map(function (d) {
