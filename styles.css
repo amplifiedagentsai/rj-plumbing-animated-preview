@@ -2924,3 +2924,79 @@ body.js-anim .area-copy.in-view .city-pill {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================================
+   v17: Lean 6-Section Vertical Rhythm & Tightened About Checkmarks
+   ========================================================================== */
+.section {
+  padding: 68px 0 !important;
+}
+.section-head {
+  margin-bottom: 34px !important;
+}
+.area-section {
+  padding: 64px 0 !important;
+}
+@media (max-width: 768px) {
+  .section {
+    padding: 48px 0 !important;
+  }
+  .section-head {
+    margin-bottom: 24px !important;
+  }
+  .area-section {
+    padding: 46px 0 !important;
+  }
+}
+
+.about-lead {
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: #36495D;
+  margin: 0 0 20px;
+}
+.about-checks {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.about-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: #203347;
+}
+.about-checks li strong {
+  color: #0E1F33;
+}
+.about-chk {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(229, 169, 59, 0.16);
+  color: #B4770B;
+  font-size: 13px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.about-actions .btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
