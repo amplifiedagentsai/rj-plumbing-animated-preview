@@ -73,11 +73,11 @@ a { color: inherit; }
   gap: 20px;
   padding: 9px 12px 9px 18px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(15, 38, 61, 0.1);
-  box-shadow: 0 12px 32px rgba(13, 27, 42, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 14px 36px rgba(11, 19, 27, 0.18);
 }
 .brand-logo { display: inline-flex; align-items: center; text-decoration: none; flex-shrink: 0; }
 .brand-logo img { height: 48px; width: auto; object-fit: contain; }
@@ -163,7 +163,17 @@ a { color: inherit; }
 /* ==========================================================================
    Section 1: Asymmetric Split Editorial Hero + Mini-Bento Proof Stack
    ========================================================================== */
-.ed-hero { padding: 40px 0 56px; }
+.ed-hero {
+  position: relative;
+  margin-top: -86px;
+  padding: 132px 0 76px;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(14, 165, 233, 0.24) 0%, rgba(14, 165, 233, 0) 48%),
+    radial-gradient(circle at 12% 84%, rgba(222, 157, 61, 0.11) 0%, rgba(222, 157, 61, 0) 44%),
+    linear-gradient(145deg, var(--navy-deep) 0%, var(--navy) 42%, var(--navy-mid) 100%);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
 .ed-hero-grid {
   display: grid;
   grid-template-columns: 1.18fr 0.88fr;
@@ -177,23 +187,24 @@ a { color: inherit; }
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: #FFFFFF;
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  backdrop-filter: blur(8px);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
-  color: var(--navy);
+  color: #E2ECF5;
   margin-bottom: 24px;
-  box-shadow: 0 4px 12px rgba(13, 27, 42, 0.04);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 .live-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #16A34A;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+  background: #22C55E;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
 }
-.chip-sep { color: #9AA8B7; }
+.chip-sep { color: rgba(226, 236, 245, 0.45); }
 
 .ed-hero h1 {
   margin: 0 0 22px;
@@ -202,20 +213,30 @@ a { color: inherit; }
   font-size: clamp(46px, 5.4vw, 74px);
   line-height: 1.03;
   letter-spacing: -0.015em;
-  color: var(--obsidian);
+  color: #FFFFFF;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.24);
 }
 .ed-hero h1 em {
   font-style: italic;
-  color: var(--gold-dark);
+  color: #EAB054;
 }
 .ed-lead {
   font-size: 17.5px;
   line-height: 1.65;
-  color: var(--muted);
+  color: rgba(241, 245, 249, 0.86);
   max-width: 540px;
   margin: 0 0 30px;
 }
 .ed-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.ed-hero .btn-ed-ghost {
+  background: rgba(255, 255, 255, 0.07);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.30);
+}
+.ed-hero .btn-ed-ghost:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.60);
+}
 
 .ed-hero-right { display: flex; flex-direction: column; gap: 14px; }
 .hero-photo-card {
@@ -224,8 +245,9 @@ a { color: inherit; }
   border-radius: 22px;
   overflow: hidden;
   aspect-ratio: 16 / 10.6;
-  background: var(--obsidian);
-  box-shadow: 0 22px 48px rgba(13, 27, 42, 0.14);
+  background: var(--navy-deep);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.36);
 }
 .hero-photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%; }
 .hero-photo-card figcaption {
@@ -261,9 +283,9 @@ a { color: inherit; }
   text-decoration: none;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
 }
-.mini-tile:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(13, 27, 42, 0.12); }
-.mini-obsidian { background: var(--obsidian); color: #FFFFFF; }
-.mini-sand { background: var(--sand); color: var(--obsidian); border: 1px solid rgba(15, 38, 61, 0.08); }
+.mini-tile:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28); }
+.mini-obsidian { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; border: 1px solid rgba(56, 189, 248, 0.28); backdrop-filter: blur(10px); }
+.mini-sand { background: var(--gold-soft); color: var(--navy); border: 1px solid rgba(222, 157, 61, 0.45); }
 .mini-top { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
 .mini-top strong { font-family: var(--font-serif); font-size: 36px; font-weight: 400; line-height: 1; }
 .mini-star { color: var(--gold-bright); font-size: 22px; }
@@ -272,7 +294,7 @@ a { color: inherit; }
 /* ==========================================================================
    Section 2: Dark Obsidian Interactive Service Stage (#services)
    ========================================================================== */
-.stage-wrap { padding: 18px 0 64px; }
+.stage-wrap { padding: 64px 0 64px; }
 .stage-box {
   background: var(--obsidian);
   color: #FFFFFF;
@@ -838,7 +860,8 @@ body.js-anim .reveal.in-view { opacity: 1; transform: translateY(0) scale(1); }
 
 @media (max-width: 768px) {
   .wrap { padding: 0 16px; }
-  .ed-hero { padding: 26px 0 38px; }
+  .ed-hero { margin-top: -72px; padding: 102px 0 46px; }
+  .stage-wrap { padding: 38px 0 48px; }
   .chip-hide-sm { display: none; }
   .ed-ctas { flex-direction: column; }
   .ed-ctas .btn-ed { width: 100%; }
