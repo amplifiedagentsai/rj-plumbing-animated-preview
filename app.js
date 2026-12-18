@@ -718,7 +718,7 @@
 
     var pillars = [
       {
-        img: 'assets/pnw-water-heater.jpg?v=14',
+        img: 'assets/pnw-water-heater.jpg?v=15',
         alt: 'Realistic 50-gallon residential gas water heater with seismic straps, drain pan, and expansion tank',
         jobImg: 'assets/client-copper-recirc.jpg?v=13',
         jobAlt: 'Real RJ Plumbing Services soldered copper and recirculation pump installation',
