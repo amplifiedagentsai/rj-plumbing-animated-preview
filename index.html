@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <!-- Top Utility + Brand Header -->
@@ -32,11 +32,13 @@
             </span>
           </a>
 
-          <a href="tel:3609546893" class="header-phone">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:3609546893" class="header-phone" aria-label="Call RJ Plumbing Services at (360) 954-6893">
+            <span class="phone-badge-ico" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
             <span class="phone-stack">
               <strong>(360) 954-6893</strong>
-              <small>Mon–Fri, 8am–5pm</small>
+              <small>Mon–Fri &middot; 8am–5pm</small>
             </span>
           </a>
 
@@ -93,59 +95,38 @@
       </div>
     </section>
 
-    <!-- Trust Pillars Strip -->
-    <section class="trust-bar" data-section-name="Licensed, bonded & local in Clark County!" data-section-id="trust">
-      <div class="container trust-grid">
-        <div class="trust-item reveal" style="--delay: 0ms">
+    <!-- Trust Pillars Strip (3 crisp, uncluttered items) -->
+    <section class="trust-bar" data-section-name="Licensed, local & BBB A+ accredited!" data-section-id="trust">
+      <div class="container trust-grid-3">
+        <div class="trust-pillar reveal" style="--delay: 0ms">
           <div class="trust-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
-          <div>
+          <div class="trust-copy">
             <h3>Licensed, Bonded &amp; Insured</h3>
-            <p>WA Plumbing Contractor RJPLUPS797M8</p>
+            <p>WA #RJPLUPS797M8</p>
           </div>
         </div>
 
-        <div class="trust-item reveal" style="--delay: 70ms">
+        <div class="trust-pillar reveal" style="--delay: 70ms">
           <div class="trust-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           </div>
-          <div>
-            <h3>Mon–Fri, 8am–5pm</h3>
-            <p><a href="tel:3609546893">Call (360) 954-6893</a></p>
-          </div>
-        </div>
-
-        <div class="trust-item reveal" style="--delay: 140ms">
-          <div class="trust-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </div>
-          <div>
-            <h3>Always Friendly &amp; Respectful</h3>
-            <p>We look after your home like our own</p>
+          <div class="trust-copy">
+            <h3>Local Vancouver Plumbers</h3>
+            <p>Clark &amp; Cowlitz Counties</p>
           </div>
         </div>
 
-        <div class="trust-item reveal" style="--delay: 210ms">
-          <div class="trust-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <div>
-            <h3>Highly Rated by Your Neighbors</h3>
-            <p><a href="https://share.google/QNWJt0WqxFFTcZiB9" target="_blank" rel="noopener">5.0 &#9733; &middot; 269 Google Reviews</a></p>
-          </div>
-        </div>
-
-        <a href="https://www.bbb.org/us/wa/yacolt/profile/plumber/rj-plumbing-services-llc-1296-1000123920" target="_blank" rel="noopener" class="trust-item trust-bbb reveal" style="--delay: 260ms" aria-label="RJ Plumbing Services LLC — BBB Accredited Business, A+ Rated since 2021">
-          <div class="bbb-seal" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <a href="https://www.bbb.org/us/wa/yacolt/profile/plumber/rj-plumbing-services-llc-1296-1000123920" target="_blank" rel="noopener" class="trust-pillar trust-pillar-bbb reveal" style="--delay: 140ms" aria-label="RJ Plumbing Services LLC — BBB Accredited Business, A+ Rated since 2021">
+          <div class="trust-icon bbb-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
               <path d="M16 3C13.8 6.3 12 8.9 12 11.4C12 13.7 13.8 15.5 16 15.5C18.2 15.5 20 13.7 20 11.4C20 8.9 18.2 6.3 16 3Z" fill="#FFFFFF"/>
               <path d="M11 17.5H21L19.6 28H12.4L11 17.5Z" fill="#FFFFFF" opacity="0.95"/>
               <rect x="9.5" y="16" width="13" height="2.6" rx="1.3" fill="#7DD3FC"/>
             </svg>
-            <span>BBB</span>
           </div>
-          <div>
+          <div class="trust-copy">
             <h3>BBB Accredited <span class="bbb-grade">A+</span></h3>
             <p>Accredited Since 2021 &rarr;</p>
           </div>
@@ -746,33 +727,69 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/logo.png" alt="RJ Plumbing Services" width="190" height="74" loading="lazy">
-        <p>Family-owned residential plumbers in Vancouver, WA serving homes across Clark and Cowlitz Counties.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <a href="#top" class="footer-logo-card" aria-label="RJ Plumbing Services Home">
+            <img src="assets/logo.png" alt="RJ Plumbing Services" width="210" height="82" loading="lazy">
+          </a>
+          <p class="footer-about">Family-owned residential plumbers keeping homes running smoothly across Vancouver, Clark County, and Cowlitz County.</p>
+          <div class="footer-trust-pills">
+            <a href="https://share.google/QNWJt0WqxFFTcZiB9" target="_blank" rel="noopener" class="f-pill f-pill-google">
+              <span class="f-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span><strong>5.0</strong> &middot; 269 Google Reviews</span>
+            </a>
+            <a href="https://www.bbb.org/us/wa/yacolt/profile/plumber/rj-plumbing-services-llc-1296-1000123920" target="_blank" rel="noopener" class="f-pill f-pill-bbb">
+              <span class="f-bbb-tag">BBB</span>
+              <span><strong>A+</strong> Accredited Business</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Services</h3>
+          <ul class="footer-list">
+            <li><a href="#services">Water Heater Services</a></li>
+            <li><a href="#services">Drain Cleaning</a></li>
+            <li><a href="#services">Sewer &amp; Main Line Repair</a></li>
+            <li><a href="#services">Leak Detection &amp; Repair</a></li>
+            <li><a href="#services">Repiping &amp; Remodels</a></li>
+            <li><a href="#services">Faucets &amp; Fixtures</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-list">
+            <li><a href="#problem-finder">Quick Troubleshooter</a></li>
+            <li><a href="#why-rj">Why Choose RJ</a></li>
+            <li><a href="#service-area">Service Area Map</a></li>
+            <li><a href="#reviews">Homeowner Reviews</a></li>
+            <li><a href="#faqs">Common Questions</a></li>
+            <li><a href="#book">Schedule a Plumber</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact-col">
+          <h3 class="footer-heading">Contact &amp; Hours</h3>
+          <a href="tel:3609546893" class="footer-call-big">(360) 954-6893</a>
+          <p class="footer-address">10614 NE 124th Ave<br>Vancouver, WA 98682</p>
+          <p class="footer-hours"><strong>Hours:</strong> Mon–Fri, 8:00 AM – 5:00 PM</p>
+          <p class="footer-licenses">WA Licenses: RJPLUPS797M8 &middot; RJPLUPS803LT</p>
+        </div>
       </div>
-      <div class="footer-meta">
-        <p class="footer-phone"><a href="tel:3609546893">(360) 954-6893</a> &middot; Mon–Fri, 8am–5pm</p>
-        <p class="footer-lic">WA Plumbing Contractor RJPLUPS797M8 &middot; Construction Contractor RJPLUPS803LT &middot; Bonded, Insured &middot; <a href="https://www.bbb.org/us/wa/yacolt/profile/plumber/rj-plumbing-services-llc-1296-1000123920" target="_blank" rel="noopener" class="footer-bbb-link">BBB Accredited Business (A+ Rated)</a></p>
-        <p class="footer-links">
-          <a href="#about">About</a> &middot;
-          <a href="#services">Services</a> &middot;
-          <a href="#service-area">Service Area</a> &middot;
-          <a href="#reviews">Reviews</a> &middot;
-          <a href="#faqs">FAQs</a> &middot;
-          <a href="#book">Contact</a>
-        </p>
-        <p class="footer-copy">&copy; 2026 All Rights Reserved | RJ Plumbing Services &middot; <em>Unindexed Design Preview</em></p>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 RJ Plumbing Services. All Rights Reserved.</span>
+        <span>Licensed &middot; Bonded &middot; Insured in Washington</span>
       </div>
     </div>
   </footer>
-
-  
 
   <canvas id="cursor-water-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999"></canvas>
   <img id="beaver-cursor-el" src="assets/beaver-only-128.png?v=7" alt="" aria-hidden="true" style="position:fixed;top:0;left:0;width:54px;height:54px;pointer-events:none;z-index:10000;transform:translate3d(-120px,-120px,0)">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
