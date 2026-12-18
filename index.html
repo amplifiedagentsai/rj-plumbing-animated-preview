@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
   <!-- Top Utility + Brand Header -->
@@ -115,7 +115,7 @@
           </div>
         </div>
 
-        <div class="trust-pillar reveal" style="--delay: 70ms">
+        <div class="trust-pillar reveal" style="--delay: 110ms">
           <div class="trust-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           </div>
@@ -125,7 +125,7 @@
           </div>
         </div>
 
-        <a href="https://www.bbb.org/us/wa/yacolt/profile/plumber/rj-plumbing-services-llc-1296-1000123920" target="_blank" rel="noopener" class="trust-pillar trust-pillar-bbb reveal" style="--delay: 140ms" aria-label="RJ Plumbing Services LLC — BBB Accredited Business, A+ Rated since 2021">
+        <a href="https://www.bbb.org/us/wa/yacolt/profile/plumber/rj-plumbing-services-llc-1296-1000123920" target="_blank" rel="noopener" class="trust-pillar trust-pillar-bbb reveal" style="--delay: 220ms" aria-label="RJ Plumbing Services LLC — BBB Accredited Business, A+ Rated since 2021">
           <div class="trust-icon bbb-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
               <path d="M16 3C13.8 6.3 12 8.9 12 11.4C12 13.7 13.8 15.5 16 15.5C18.2 15.5 20 13.7 20 11.4C20 8.9 18.2 6.3 16 3Z" fill="#FFFFFF"/>
@@ -474,7 +474,7 @@
         <div class="section-head reveal">
           <span class="section-kicker">NEIGHBOR REVIEWS</span>
           <h2>What Local Homeowners Say</h2>
-          <p>Rated <strong>5.0 &#9733; across 269 Google Reviews</strong> by Clark County homeowners. <a href="https://share.google/QNWJt0WqxFFTcZiB9" target="_blank" rel="noopener" class="reviews-ext-link">Read all 269 reviews on Google &rarr;</a></p>
+          <p>Rated <strong><span class="count-up" data-count-float="5.0">5.0</span> &#9733; across <span class="count-up" data-count-int="269">269</span> Google Reviews</strong> by Clark County homeowners. <a href="https://share.google/QNWJt0WqxFFTcZiB9" target="_blank" rel="noopener" class="reviews-ext-link">Read all 269 reviews on Google &rarr;</a></p>
         </div>
 
         <div class="reviews-grid">
@@ -666,8 +666,13 @@
           </div>
         </div>
 
-        <div class="footer-col">
-          <h3 class="footer-heading">Services</h3>
+        <div class="footer-col footer-acc-col">
+          <h3 class="footer-heading">
+            <button type="button" class="footer-acc-btn" aria-expanded="false">
+              <span>Services</span>
+              <span class="footer-acc-ico" aria-hidden="true">+</span>
+            </button>
+          </h3>
           <ul class="footer-list">
             <li><a href="#services">Water Heater Services</a></li>
             <li><a href="#services">Drain Cleaning</a></li>
@@ -678,8 +683,13 @@
           </ul>
         </div>
 
-        <div class="footer-col">
-          <h3 class="footer-heading">Quick Links</h3>
+        <div class="footer-col footer-acc-col">
+          <h3 class="footer-heading">
+            <button type="button" class="footer-acc-btn" aria-expanded="false">
+              <span>Quick Links</span>
+              <span class="footer-acc-ico" aria-hidden="true">+</span>
+            </button>
+          </h3>
           <ul class="footer-list">
             <li><a href="#problem-finder">Quick Troubleshooter</a></li>
             <li><a href="#why-rj">Why Choose RJ</a></li>
@@ -718,6 +728,6 @@
   <img id="beaver-cursor-el" src="assets/beaver-only-128.png?v=7" alt="" aria-hidden="true" style="position:fixed;top:0;left:0;width:54px;height:54px;pointer-events:none;z-index:10000;transform:translate3d(-120px,-120px,0)">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

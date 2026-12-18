@@ -809,4 +809,137 @@
     });
   })();
 
+
+
+  /* v16: Tactile Scroll Pop-Outs, Count-Up Reviews, Crew Parallax & Mobile Footer Accordions */
+  (function initV16MotionAndFooter() {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Mobile Footer Accordions (Services & Quick Links)
+    document.querySelectorAll('.footer-acc-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (window.innerWidth > 768) return;
+        var col = btn.closest('.footer-acc-col');
+        if (!col) return;
+        var isOpen = col.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    // 2. Assign micro-stagger delays to city pills and FAQ items + ensure mid-cta-band & book-card & faq-items have .reveal
+    document.querySelectorAll('.area-copy .city-pill').forEach(function (pill, idx) {
+      pill.style.setProperty('--pill-delay', (idx * 30) + 'ms');
+    });
+    document.querySelectorAll('.faq-item').forEach(function (item, idx) {
+      if (!item.classList.contains('reveal')) item.classList.add('reveal');
+      item.style.setProperty('--delay', (idx * 70) + 'ms');
+    });
+    var midCta = document.querySelector('.mid-cta-band');
+    if (midCta && !midCta.classList.contains('reveal')) midCta.classList.add('reveal');
+    var bookCard = document.querySelector('.book-card');
+    if (bookCard && !bookCard.classList.contains('reveal')) bookCard.classList.add('reveal');
+
+    // 3. Problem Finder spring pop-in on symptom click
+    var finderRight = document.querySelector('.finder-right');
+    document.querySelectorAll('.symptom-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!finderRight || reduced) return;
+        finderRight.classList.remove('finder-pop');
+        void finderRight.offsetWidth;
+        finderRight.classList.add('finder-pop');
+      });
+    });
+
+    // 4. Enable body.js-anim + observe any newly-added .reveal elements + fallback safety reveal
+    if (!reduced) {
+      document.body.classList.add('js-anim');
+      var allReveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var extraObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              extraObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        allReveals.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.96) {
+            el.classList.add('in-view');
+          } else {
+            extraObs.observe(el);
+          }
+        });
+      } else {
+        allReveals.forEach(function (el) { el.classList.add('in-view'); });
+      }
+      // Safety net: reveal any element whose top has scrolled into or above viewport
+      window.addEventListener('scroll', function () {
+        document.querySelectorAll('.reveal:not(.in-view)').forEach(function (el) {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+            el.classList.add('in-view');
+          }
+        });
+      }, { passive: true });
+    }
+
+    // 5. Count-up animation for 5.0 rating and 269 reviews when #reviews enters viewport
+    var revSection = document.getElementById('reviews');
+    var countEls = revSection ? revSection.querySelectorAll('.count-up') : [];
+    var counted = false;
+    function runCountUp() {
+      if (counted || reduced) return;
+      counted = true;
+      countEls.forEach(function (el) {
+        var isFloat = el.hasAttribute('data-count-float');
+        var target = parseFloat(el.getAttribute(isFloat ? 'data-count-float' : 'data-count-int')) || 0;
+        var dur = 900;
+        var start = performance.now();
+        function step(now) {
+          var t = Math.min(1, (now - start) / dur);
+          var ease = 1 - Math.pow(1 - t, 3);
+          var val = target * ease;
+          el.textContent = isFloat ? val.toFixed(1) : String(Math.round(val));
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+    if (revSection && countEls.length && 'IntersectionObserver' in window) {
+      var cObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            runCountUp();
+            cObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      cObs.observe(revSection);
+    }
+
+    // 6. Subtle scroll-linked vertical parallax (±14px) on floating Real RJ Crew inset
+    var crewInset = document.querySelector('.crew-inset');
+    var aboutSec = document.getElementById('about');
+    if (crewInset && aboutSec && !reduced) {
+      setTimeout(function () { crewInset.classList.add('is-parallax-ready'); }, 1100);
+      var ticking = false;
+      function updateCrewParallax() {
+        ticking = false;
+        var rect = aboutSec.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        if (rect.bottom < 0 || rect.top > vh) return;
+        var progress = (vh - rect.top) / (vh + rect.height);
+        var offset = ((progress - 0.5) * -28).toFixed(1);
+        crewInset.style.setProperty('--crew-py', offset + 'px');
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateCrewParallax);
+        }
+      }, { passive: true });
+    }
+  })();
+
 })();

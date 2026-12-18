@@ -2607,3 +2607,320 @@ img { max-width: 100%; height: auto; display: block; }
     padding: 2px 4px;
   }
 }
+
+
+/* ==========================================================================
+   v16: Compact Collapsible Mobile Footer (Desktop 4-col unchanged)
+   ========================================================================== */
+.footer-acc-btn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+.footer-acc-ico {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    padding: 36px 0 92px !important;
+  }
+  .footer-grid {
+    gap: 0 !important;
+  }
+  .footer-brand-col {
+    padding-bottom: 18px;
+  }
+  .footer-logo-card {
+    margin-bottom: 10px !important;
+  }
+  .footer-logo-card img {
+    height: 64px !important;
+  }
+  .footer-about {
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 12px !important;
+  }
+  .footer-trust-pills {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .footer-trust-pills .f-pill {
+    padding: 6px 11px !important;
+    font-size: 12px !important;
+  }
+
+  .footer-acc-col {
+    border-top: 1px solid rgba(255, 255, 255, 0.11);
+    padding: 0 !important;
+  }
+  .footer-acc-col .footer-heading {
+    margin: 0 !important;
+  }
+  .footer-acc-btn {
+    padding: 13px 2px;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  .footer-acc-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #F6C851;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+  }
+  .footer-acc-col.is-open .footer-acc-ico {
+    transform: rotate(45deg);
+    background: rgba(246, 200, 81, 0.2);
+  }
+  .footer-acc-col .footer-list {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, padding-bottom 0.25s ease;
+  }
+  .footer-acc-col.is-open .footer-list {
+    max-height: 320px;
+    opacity: 1;
+    padding-bottom: 14px !important;
+  }
+  .footer-acc-col .footer-list li {
+    margin-bottom: 7px !important;
+  }
+
+  .footer-contact-col {
+    border-top: 1px solid rgba(255, 255, 255, 0.11);
+    padding-top: 16px !important;
+  }
+  .footer-contact-col .footer-heading {
+    margin-bottom: 8px !important;
+  }
+  .footer-call-big {
+    font-size: 20px !important;
+    margin-bottom: 6px !important;
+  }
+  .footer-address,
+  .footer-hours,
+  .footer-licenses {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 4px !important;
+  }
+  .footer-bottom {
+    margin-top: 18px !important;
+    padding-top: 14px !important;
+    gap: 4px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* ==========================================================================
+   v16: Tactile Scroll-Triggered Pop-Outs, Gold H2 Sweep & Hover Lift
+   ========================================================================== */
+body.js-anim .reveal {
+  opacity: 0;
+  transform: translateY(34px) scale(0.92);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+body.js-anim .reveal.in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Gold Section Heading Accent Sweep */
+.section-head h2::after,
+.about-copy h2::after,
+.area-copy h2::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 56px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #E5A93B 0%, #F6C851 100%);
+  margin-top: 12px;
+  transition: width 0.72s cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+}
+.section-head h2::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+body.js-anim .section-head:not(.in-view) h2::after,
+body.js-anim .about-copy:not(.in-view) h2::after,
+body.js-anim .area-copy:not(.in-view) h2::after {
+  width: 0;
+}
+
+/* Split Spotlight Sequential Pop-Outs */
+body.js-anim #services-spotlight .sp-item {
+  opacity: 0;
+  transform: translateX(-24px) scale(0.95);
+}
+body.js-anim #services-spotlight.in-view .sp-item {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+body.js-anim #services-spotlight.in-view .sp-item:nth-child(1) { transition-delay: 0ms; }
+body.js-anim #services-spotlight.in-view .sp-item:nth-child(2) { transition-delay: 90ms; }
+body.js-anim #services-spotlight.in-view .sp-item:nth-child(3) { transition-delay: 180ms; }
+body.js-anim #services-spotlight.in-view .sp-item:nth-child(4) { transition-delay: 270ms; }
+
+body.js-anim #services-spotlight .sp-card {
+  opacity: 0;
+  transform: translateY(28px) scale(0.93);
+}
+body.js-anim #services-spotlight.in-view .sp-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) 120ms, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+body.js-anim #services-spotlight .sp-job-inset {
+  opacity: 0;
+  transform: scale(0.8) translateY(18px) rotate(-3deg);
+}
+body.js-anim #services-spotlight.in-view .sp-job-inset {
+  opacity: 1;
+  transform: scale(1) translateY(0) rotate(0deg);
+  transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) 280ms, transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 280ms;
+}
+
+/* Also-Handled 8-Item Cascade */
+body.js-anim .also-handled-card .also-grid li {
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+}
+body.js-anim .also-handled-card.in-view .also-grid li {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.js-anim .also-handled-card.in-view .also-grid li:nth-child(1) { transition-delay: 40ms; }
+body.js-anim .also-handled-card.in-view .also-grid li:nth-child(2) { transition-delay: 85ms; }
+body.js-anim .also-handled-card.in-view .also-grid li:nth-child(3) { transition-delay: 130ms; }
+body.js-anim .also-handled-card.in-view .also-grid li:nth-child(4) { transition-delay: 175ms; }
+body.js-anim .also-handled-card.in-view .also-grid li:nth-child(5) { transition-delay: 220ms; }
+body.js-anim .also-handled-card.in-view .also-grid li:nth-child(6) { transition-delay: 265ms; }
+body.js-anim .also-handled-card.in-view .also-grid li:nth-child(7) { transition-delay: 310ms; }
+body.js-anim .also-handled-card.in-view .also-grid li:nth-child(8) { transition-delay: 355ms; }
+
+/* About Photo Slide + Floating Real RJ Crew Spring Pop-Out + Scroll Parallax */
+body.js-anim .about-media .photo-frame {
+  opacity: 0;
+  transform: translateX(-28px) scale(0.94);
+}
+body.js-anim .about-media.in-view .photo-frame {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.js-anim .about-media .crew-inset {
+  opacity: 0;
+  transform: translateY(26px) scale(0.8) rotate(3deg);
+}
+body.js-anim .about-media.in-view .crew-inset {
+  opacity: 1;
+  transform: translateY(var(--crew-py, 0px)) scale(1) rotate(0deg);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 240ms, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+}
+body.js-anim .about-media.in-view .crew-inset.is-parallax-ready {
+  transition: transform 0.14s linear;
+}
+
+/* Problem Finder Wave Stagger + Diagnosis Pop */
+body.js-anim .finder-left .symptom-btn {
+  opacity: 0;
+  transform: translateY(16px) scale(0.94);
+}
+body.js-anim .finder-wrap.in-view .symptom-btn {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+}
+body.js-anim .finder-wrap.in-view .symptom-btn:nth-child(1) { transition-delay: 40ms; }
+body.js-anim .finder-wrap.in-view .symptom-btn:nth-child(2) { transition-delay: 85ms; }
+body.js-anim .finder-wrap.in-view .symptom-btn:nth-child(3) { transition-delay: 130ms; }
+body.js-anim .finder-wrap.in-view .symptom-btn:nth-child(4) { transition-delay: 175ms; }
+body.js-anim .finder-wrap.in-view .symptom-btn:nth-child(5) { transition-delay: 220ms; }
+body.js-anim .finder-wrap.in-view .symptom-btn:nth-child(6) { transition-delay: 265ms; }
+
+@keyframes finderPopIn {
+  0% { opacity: 0.4; transform: scale(0.96) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.finder-right.finder-pop {
+  animation: finderPopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Service Area City Pills Micro-Stagger */
+body.js-anim .area-copy .city-pill {
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+}
+body.js-anim .area-copy.in-view .city-pill {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+  transition-delay: var(--pill-delay, 0ms);
+}
+
+/* Reviews 1-2-3 Cascade + Desktop Hover Pop-Outs with Warm Gold Glow */
+@media (hover: hover) and (pointer: fine) {
+  .review-card,
+  .why-card,
+  .process-step,
+  .faq-item {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+  .review-card:hover,
+  .why-card:hover,
+  .process-step:hover {
+    transform: translateY(-6px) scale(1.012);
+    border-color: rgba(229, 169, 59, 0.65);
+    box-shadow: 0 22px 44px rgba(14, 31, 51, 0.14), 0 0 0 2px rgba(229, 169, 59, 0.18);
+  }
+  .mid-cta-band:hover {
+    box-shadow: 0 26px 56px rgba(14, 31, 51, 0.28), 0 0 0 2px rgba(229, 169, 59, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.js-anim .reveal,
+  body.js-anim #services-spotlight .sp-item,
+  body.js-anim #services-spotlight .sp-card,
+  body.js-anim #services-spotlight .sp-job-inset,
+  body.js-anim .also-handled-card .also-grid li,
+  body.js-anim .about-media .photo-frame,
+  body.js-anim .about-media .crew-inset,
+  body.js-anim .finder-left .symptom-btn,
+  body.js-anim .area-copy .city-pill {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .section-head h2::after,
+  .about-copy h2::after,
+  .area-copy h2::after {
+    width: 56px !important;
+    transition: none !important;
+  }
+}
