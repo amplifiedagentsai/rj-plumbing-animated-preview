@@ -150,7 +150,7 @@
       [46.18, -123.02], [46.18, -122.76], [45.93, -122.43],
       [45.55, -122.30], [45.55, -122.72], [45.85, -122.84]
     ];
-    L.polygon(zone, { color: '#0E87B8', weight: 2, dashArray: '6,5', fillColor: '#0E87B8', fillOpacity: 0.13 }).addTo(map);
+    L.polygon(zone, { color: '#0EA5E9', weight: 2, dashArray: '6,5', fillColor: '#0EA5E9', fillOpacity: 0.13 }).addTo(map);
 
     var markers = {};
     var statusEl = document.getElementById('city-status');
@@ -173,7 +173,7 @@
         radius: c.hq ? 8.5 : 6,
         color: '#FFFFFF',
         weight: 2,
-        fillColor: c.hq ? '#C88A1E' : '#0E87B8',
+        fillColor: c.hq ? '#DE9D3D' : '#0EA5E9',
         fillOpacity: 1
       }).addTo(map);
       m.bindPopup('<strong>' + name + (c.hq ? ' (HQ)' : '') + '</strong><br>' + c.county);
@@ -356,7 +356,7 @@
           ctx.beginPath();
           ctx.moveTo(p0.x, p0.y);
           ctx.lineTo(p1.x, p1.y);
-          ctx.strokeStyle = 'rgba(91, 196, 235, ' + (p1.life * 0.42).toFixed(2) + ')';
+          ctx.strokeStyle = 'rgba(56, 189, 248, ' + (p1.life * 0.42).toFixed(2) + ')';
           ctx.lineWidth = Math.max(1.2, p1.life * 6);
           ctx.lineCap = 'round';
           ctx.stroke();
