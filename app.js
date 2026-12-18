@@ -702,13 +702,14 @@
   })();
 
 
-  /* Split Spotlight Services Controller (v12) */
+  /* Split Spotlight Services Controller (v13) */
   (function initServicesSpotlight() {
     var root = document.getElementById('services-spotlight');
     if (!root) return;
     var items = Array.prototype.slice.call(root.querySelectorAll('.sp-item'));
     var card = document.getElementById('sp-card');
     var imgEl = document.getElementById('sp-img');
+    var jobImgEl = document.getElementById('sp-job-img');
     var badgeEl = document.getElementById('sp-badge');
     var titleEl = document.getElementById('sp-title');
     var descEl = document.getElementById('sp-desc');
@@ -717,8 +718,10 @@
 
     var pillars = [
       {
-        img: 'assets/pnw-water-heater.jpg?v=12',
+        img: 'assets/pnw-water-heater.jpg?v=13',
         alt: 'Local Vancouver plumber servicing a residential tankless and tank water heater',
+        jobImg: 'assets/client-copper-recirc.jpg?v=13',
+        jobAlt: 'Real RJ Plumbing Services soldered copper and recirculation pump installation',
         badge: 'Hot Water Specialists',
         title: 'Water Heaters (Tank & Tankless)',
         desc: 'Repair, maintenance, and full replacement for gas, electric, tank, and tankless water heaters—sized right for your household with clean seismic strapping, expansion tanks, and upfront pricing.',
@@ -726,8 +729,10 @@
         service: 'Water Heater Services'
       },
       {
-        img: 'assets/pnw-drain-kitchen.jpg?v=12',
+        img: 'assets/pnw-drain-kitchen.jpg?v=13',
         alt: 'Clean Pacific Northwest kitchen sink and residential drain plumbing',
+        jobImg: 'assets/client-slab-trench.jpg?v=13',
+        jobAlt: 'Real RJ Plumbing Services underground ABS drain and sewer trenching',
         badge: 'Drains & Sewer Lines',
         title: 'Drain Cleaning & Sewer Lines',
         desc: 'Tough kitchen, bath, and main sewer line clogs cleared properly—plus camera inspections, root clearing, and underground trenching so backups stay gone.',
@@ -735,8 +740,10 @@
         service: 'Drain Cleaning'
       },
       {
-        img: 'assets/pnw-repipe-copper.jpg?v=12',
+        img: 'assets/pnw-repipe-copper.jpg?v=13',
         alt: 'Clean copper and PEX residential water lines installed in a Vancouver home',
+        jobImg: 'assets/client-shower-roughin.jpg?v=13',
+        jobAlt: 'Real RJ Plumbing Services in-wall copper and PEX shower valve rough-in',
         badge: 'Leaks & Repiping',
         title: 'Leak Detection & Whole-Home Repiping',
         desc: 'Pinpoint hidden slab, wall, and crawlspace leaks without tearing up your home, and upgrade aging pipes to clean PEX or soldered copper—plus shower valves and remodel rough-ins.',
@@ -744,8 +751,10 @@
         service: 'Leak Detection & Repair'
       },
       {
-        img: 'assets/pnw-bathroom-fixture.jpg?v=12',
+        img: 'assets/pnw-bathroom-fixture.jpg?v=13',
         alt: 'Modern Pacific Northwest bathroom vanity and quality brushed-nickel fixtures',
+        jobImg: 'assets/client-pedestal-sink.jpg?v=13',
+        jobAlt: 'Real RJ Plumbing Services pedestal sink and waterfall faucet installation',
         badge: 'Fixtures & Water Filtration',
         title: 'Fixtures, Disposals & Water Filtration',
         desc: 'Running toilets, dripping faucets, pedestal sinks, garbage disposals, and whole-home sediment filters or water softeners installed cleanly with zero mess left behind.',
@@ -772,6 +781,7 @@
       clearTimeout(swapTimer);
       swapTimer = setTimeout(function () {
         if (imgEl) { imgEl.src = data.img; imgEl.alt = data.alt; }
+        if (jobImgEl) { jobImgEl.src = data.jobImg; jobImgEl.alt = data.jobAlt; }
         if (badgeEl) badgeEl.textContent = data.badge;
         if (titleEl) titleEl.textContent = data.title;
         if (descEl) descEl.textContent = data.desc;
@@ -796,42 +806,6 @@
           selectPillar(prev);
         }
       });
-    });
-  })();
-
-  /* Real Work Craftsmanship Gallery Lightbox (v12) */
-  (function initWorkLightbox() {
-    var lb = document.getElementById('work-lightbox');
-    if (!lb) return;
-    var lbImg = document.getElementById('work-lightbox-img');
-    var lbCap = document.getElementById('work-lightbox-caption');
-    var triggers = document.querySelectorAll('[data-lightbox-src]');
-    var closers = lb.querySelectorAll('[data-lightbox-close]');
-    var lastFocus = null;
-
-    function closeLb() {
-      lb.hidden = true;
-      document.body.style.overflow = '';
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-
-    triggers.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        lastFocus = btn;
-        var src = btn.getAttribute('data-lightbox-src') || '';
-        var title = btn.getAttribute('data-lightbox-title') || '';
-        if (lbImg) { lbImg.src = src; lbImg.alt = title; }
-        if (lbCap) lbCap.textContent = title;
-        lb.hidden = false;
-        document.body.style.overflow = 'hidden';
-      });
-    });
-
-    closers.forEach(function (el) {
-      el.addEventListener('click', closeLb);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !lb.hidden) closeLb();
     });
   })();
 
