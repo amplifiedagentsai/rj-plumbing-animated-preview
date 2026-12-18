@@ -1957,3 +1957,123 @@ img { max-width: 100%; height: auto; display: block; }
     gap: 6px;
   }
 }
+
+/* ---------- v10 Conversion-First Styles ---------- */
+.service-more-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(2, 132, 199, 0.3);
+}
+.sm-call {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--navy);
+  background: var(--gold);
+  padding: 5px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.sm-call:hover { background: #E9AB4E; }
+.sm-book {
+  font-weight: 800;
+  font-size: 12.8px;
+  color: var(--water-deep);
+  text-decoration: none;
+}
+.sm-book:hover { text-decoration: underline; }
+
+.finder-warn {
+  background: rgba(222, 157, 61, 0.16);
+  border-left: 3px solid var(--gold);
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13.8px;
+  color: #FEF3C7;
+  margin-bottom: 12px;
+}
+.finder-warn strong { color: #FCD34D; }
+
+.mid-cta-band {
+  margin-top: 38px;
+  background: linear-gradient(105deg, #102033 0%, #193450 100%);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 26px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  border: 1px solid rgba(222, 157, 61, 0.35);
+  box-shadow: var(--shadow-lg);
+}
+.mid-cta-copy { flex: 1 1 380px; }
+.mid-cta-copy strong {
+  display: block;
+  font-family: "Roboto Slab", serif;
+  font-size: 20px;
+  line-height: 1.3;
+  color: #FFFFFF;
+  margin-bottom: 5px;
+}
+.mid-cta-copy span {
+  font-size: 15px;
+  color: #C7D9EB;
+}
+.mid-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Mobile-only sticky Call / Book bar */
+.mobile-sticky-bar {
+  display: none;
+}
+@media (max-width: 768px) {
+  .mobile-sticky-bar {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 10px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    background: rgba(11, 20, 32, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
+  }
+  .msb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 10px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .msb-call {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .msb-book {
+    background: #1B314A;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+  .site-footer {
+    padding-bottom: 92px;
+  }
+}
