@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <!-- Top Utility + Brand Header -->
@@ -70,7 +70,7 @@
   <main>
     <!-- Hero Section -->
     <section class="hero" data-section-name="Your home's in good hands!" data-section-id="hero">
-      <div class="hero-bg" style="background-image: url('assets/hero-van.jpg');" aria-hidden="true"></div>
+      <div class="hero-bg" style="background-image: url('assets/pnw-hero.jpg?v=11');" aria-hidden="true"></div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-content reveal">
@@ -142,7 +142,7 @@
       <div class="container about-grid">
         <div class="about-media reveal">
           <div class="photo-frame">
-            <img src="assets/img-plumber-1.jpg" alt="Local residential plumber inspecting home water filtration and piping" loading="lazy">
+            <img src="assets/pnw-about.jpg?v=11" alt="Local Vancouver plumber inspecting under-sink piping in a Pacific Northwest kitchen" loading="lazy">
             <div class="photo-badge">
               <span class="badge-dot"></span>
               Family-Owned in Vancouver, WA
@@ -168,216 +168,131 @@
       </div>
     </section>
 
-    <!-- Interactive Services Section -->
+    <!-- Interactive 3D Perspective Services Showcase -->
     <section class="section services-section" id="services" data-section-name="Explore our home plumbing services!" data-section-id="services">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-kicker">WHAT WE DO</span>
           <h2>Home Plumbing Services in Clark County</h2>
-          <p>Here's what we help Clark County homeowners with most. Pick a category or click any service to learn more, or give us a call and we'll point you in the right direction.</p>
+          <p>Four core areas we handle every day for Vancouver homeowners. Pick a service below or click a side card to explore—and call anytime if you aren't sure what you need.</p>
         </div>
 
-        <!-- Interactive Category Tabs -->
-        <div class="service-tabs reveal" role="tablist" aria-label="Filter plumbing services">
-          <button class="tab-btn active" role="tab" aria-selected="true" data-cat="all">All Services (8)</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-cat="hotwater">Water Heaters &amp; Pipes</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-cat="drains">Drains &amp; Sewers</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-cat="fixtures">Fixtures &amp; Water Quality</button>
+        <div class="cf-tabs reveal" role="tablist" aria-label="Choose a plumbing service">
+          <button class="cf-tab active" role="tab" aria-selected="true" data-cf-idx="0">Water Heaters</button>
+          <button class="cf-tab" role="tab" aria-selected="false" data-cf-idx="1">Drains &amp; Sewers</button>
+          <button class="cf-tab" role="tab" aria-selected="false" data-cf-idx="2">Leaks &amp; Repiping</button>
+          <button class="cf-tab" role="tab" aria-selected="false" data-cf-idx="3">Fixtures &amp; Softeners</button>
         </div>
 
-        <div class="services-grid" id="services-grid">
-          <article class="service-card reveal" data-cat="hotwater">
-            <div class="service-img-wrap">
-              <img src="assets/img-plumber-1.jpg" alt="Water Heater Services" loading="lazy">
-              <span class="service-tag">Hot Water</span>
-            </div>
-            <div class="service-body">
-              <h3>Water Heater Services</h3>
-              <p>Tank or tankless, gas or electric, we repair, maintain and replace them all. If you're out of hot water or it's running short, we'll find out why.</p>
-              <div class="service-more" hidden>
-                <ul>
-                  <li>Water heater repair &amp; diagnostics</li>
-                  <li>Tank &amp; tankless water heater replacement</li>
-                  <li>Clear up-front quote before work starts</li>
-                </ul>
-                <div class="service-more-cta"><a href="tel:3609546893" class="sm-call">Call (360) 954-6893</a><a href="#book" class="sm-book">Schedule This Service &rarr;</a></div>
-              </div>
-              <div class="service-foot">
-                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
-                <a href="#book" class="service-book" data-service="Water Heater Services">Book &rarr;</a>
-              </div>
-            </div>
-          </article>
+        <div class="cf-shell reveal" id="services-coverflow" tabindex="0" aria-roledescription="carousel" aria-label="RJ Plumbing Services 3D Showcase">
+          <button type="button" class="cf-arrow cf-prev" id="cf-prev" aria-label="Previous service">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
 
-          <article class="service-card reveal" data-cat="drains">
-            <div class="service-img-wrap">
-              <img src="assets/img-plumber-2.jpg" alt="Drain Cleaning" loading="lazy">
-              <span class="service-tag">Drains</span>
-            </div>
-            <div class="service-body">
-              <h3>Drain Cleaning</h3>
-              <p>Slow sinks, clogged tubs and backed-up floor drains, cleared without the guesswork. We find what's causing the clog so it doesn't come right back.</p>
-              <div class="service-more" hidden>
-                <ul>
-                  <li>Kitchen sinks, showers, tubs &amp; floor drains</li>
-                  <li>Root-cause troubleshooting so clogs stay gone</li>
-                  <li>Clean workspace guarantee when we finish</li>
-                </ul>
-                <div class="service-more-cta"><a href="tel:3609546893" class="sm-call">Call (360) 954-6893</a><a href="#book" class="sm-book">Schedule This Service &rarr;</a></div>
+          <div class="cf-stage" id="cf-stage">
+            <!-- Card 0: Water Heaters -->
+            <article class="cf-card" data-cf-card="0" data-pos="center">
+              <div class="cf-sheen" aria-hidden="true"></div>
+              <div class="cf-media">
+                <img src="assets/pnw-water-heater.jpg?v=11" alt="Local Vancouver plumber servicing a residential tankless and tank water heater" loading="lazy">
+                <span class="cf-badge">Hot Water Specialists</span>
               </div>
-              <div class="service-foot">
-                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
-                <a href="#book" class="service-book" data-service="Drain Cleaning">Book &rarr;</a>
+              <div class="cf-body">
+                <h3>Water Heaters (Tank &amp; Tankless)</h3>
+                <p class="cf-desc">Repair, maintenance, and full replacement for gas, electric, tank, and tankless water heaters—sized right for your household with upfront pricing.</p>
+                <div class="cf-warn">
+                  <strong>Don't wait if you notice:</strong> Lukewarm showers, rumbling noises, or rusty water—aging tank heaters often fail suddenly and can flood garages or utility rooms.
+                </div>
+                <div class="cf-actions">
+                  <a href="tel:3609546893" class="btn btn-gold">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Call (360) 954-6893
+                  </a>
+                  <a href="#book" class="btn btn-navy-soft" data-service="Water Heater Services">Schedule Service &rarr;</a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="service-card reveal" data-cat="drains">
-            <div class="service-img-wrap">
-              <img src="assets/img-plumber-4.jpg" alt="Sewer & Main Line Repair" loading="lazy">
-              <span class="service-tag">Sewer &amp; Main</span>
-            </div>
-            <div class="service-body">
-              <h3>Sewer &amp; Main Line Repair</h3>
-              <p>From the foundation to the city main, we clean, repair and replace the pipes that carry wastewater away from your home. We'll show you what's wrong before we dig.</p>
-              <div class="service-more" hidden>
-                <ul>
-                  <li>Sewer line cleaning, repair &amp; replacement</li>
-                  <li>Main water line repair &amp; replacement</li>
-                  <li>Honest explanation before any digging begins</li>
-                </ul>
-                <div class="service-more-cta"><a href="tel:3609546893" class="sm-call">Call (360) 954-6893</a><a href="#book" class="sm-book">Schedule This Service &rarr;</a></div>
+            <!-- Card 1: Drains & Sewer Lines -->
+            <article class="cf-card" data-cf-card="1" data-pos="next">
+              <div class="cf-sheen" aria-hidden="true"></div>
+              <div class="cf-media">
+                <img src="assets/pnw-drain-kitchen.jpg?v=11" alt="Clean Pacific Northwest kitchen sink and residential drain plumbing" loading="lazy">
+                <span class="cf-badge">Drains &amp; Sewer Lines</span>
               </div>
-              <div class="service-foot">
-                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
-                <a href="#book" class="service-book" data-service="Sewer & Main Line Repair">Book &rarr;</a>
+              <div class="cf-body">
+                <h3>Drain Cleaning &amp; Sewer Lines</h3>
+                <p class="cf-desc">Tough kitchen, bath, and main sewer line clogs cleared properly—plus camera inspections and root or line repairs so backups don't keep coming back.</p>
+                <div class="cf-warn">
+                  <strong>Don't wait if you notice:</strong> Gurgling toilets, slow tubs, or multiple drains backing up at once—these are early warnings of a main-line blockage.
+                </div>
+                <div class="cf-actions">
+                  <a href="tel:3609546893" class="btn btn-gold">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Call (360) 954-6893
+                  </a>
+                  <a href="#book" class="btn btn-navy-soft" data-service="Drain Cleaning">Schedule Service &rarr;</a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="service-card reveal" data-cat="hotwater">
-            <div class="service-img-wrap">
-              <img src="assets/img-plumber-3.jpg" alt="Leak Detection & Repair" loading="lazy">
-              <span class="service-tag">Leaks</span>
-            </div>
-            <div class="service-body">
-              <h3>Leak Detection &amp; Repair</h3>
-              <p>A spiking water bill, a damp spot on the floor, the sound of running water when everything is off. We track down hidden leaks, including slab leaks, and fix them.</p>
-              <div class="service-more" hidden>
-                <ul>
-                  <li>Hidden pipe &amp; slab leak pinpointing</li>
-                  <li>Water line &amp; under-sink leak repairs</li>
-                  <li>Protect floors and walls from water damage</li>
-                </ul>
-                <div class="service-more-cta"><a href="tel:3609546893" class="sm-call">Call (360) 954-6893</a><a href="#book" class="sm-book">Schedule This Service &rarr;</a></div>
+            <!-- Card 2: Leaks & Whole-Home Repiping -->
+            <article class="cf-card" data-cf-card="2" data-pos="back">
+              <div class="cf-sheen" aria-hidden="true"></div>
+              <div class="cf-media">
+                <img src="assets/pnw-repipe-copper.jpg?v=11" alt="Clean copper and PEX residential water lines installed in a Vancouver home" loading="lazy">
+                <span class="cf-badge">Leaks &amp; Repiping</span>
               </div>
-              <div class="service-foot">
-                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
-                <a href="#book" class="service-book" data-service="Leak Detection & Repair">Book &rarr;</a>
+              <div class="cf-body">
+                <h3>Leak Detection &amp; Whole-Home Repiping</h3>
+                <p class="cf-desc">Pinpoint hidden slab, wall, and crawlspace leaks without tearing up your home, and upgrade aging galvanized or worn supply lines to clean PEX or copper.</p>
+                <div class="cf-warn">
+                  <strong>Don't wait if you notice:</strong> An unexplained jump in your water bill, damp baseboards, or low pressure—hidden leaks quietly damage subfloors and framing.
+                </div>
+                <div class="cf-actions">
+                  <a href="tel:3609546893" class="btn btn-gold">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Call (360) 954-6893
+                  </a>
+                  <a href="#book" class="btn btn-navy-soft" data-service="Leak Detection &amp; Repair">Schedule Service &rarr;</a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <article class="service-card reveal" data-cat="hotwater">
-            <div class="service-img-wrap">
-              <img src="assets/img-plumber-4.jpg" alt="Repiping & Remodels" loading="lazy">
-              <span class="service-tag">Repiping</span>
-            </div>
-            <div class="service-body">
-              <h3>Repiping &amp; Remodels</h3>
-              <p>Replace old, corroded pipes with modern PEX, or get the plumbing right for your bathroom or kitchen remodel.</p>
-              <div class="service-more" hidden>
-                <ul>
-                  <li>Whole-home PEX repiping</li>
-                  <li>Kitchen &amp; bathroom remodel plumbing</li>
-                  <li>Moving lines &amp; installing new rough-in valves</li>
-                </ul>
-                <div class="service-more-cta"><a href="tel:3609546893" class="sm-call">Call (360) 954-6893</a><a href="#book" class="sm-book">Schedule This Service &rarr;</a></div>
+            <!-- Card 3: Faucets, Fixtures, Disposals & Water Softeners -->
+            <article class="cf-card" data-cf-card="3" data-pos="prev">
+              <div class="cf-sheen" aria-hidden="true"></div>
+              <div class="cf-media">
+                <img src="assets/pnw-bathroom-fixture.jpg?v=11" alt="Modern Pacific Northwest bathroom vanity and quality brushed-nickel fixtures" loading="lazy">
+                <span class="cf-badge">Fixtures &amp; Water Quality</span>
               </div>
-              <div class="service-foot">
-                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
-                <a href="#book" class="service-book" data-service="Repiping & Remodels">Book &rarr;</a>
+              <div class="cf-body">
+                <h3>Faucets, Fixtures, Disposals &amp; Water Softeners</h3>
+                <p class="cf-desc">Running toilets, dripping faucets, kitchen garbage disposals, bathroom fixture upgrades, and whole-home water softeners installed cleanly with zero mess left behind.</p>
+                <div class="cf-warn">
+                  <strong>Don't wait if you notice:</strong> Constant dripping, mineral scale buildup, or a jamming disposal—small fixture issues waste hundreds of gallons and can leak under cabinets.
+                </div>
+                <div class="cf-actions">
+                  <a href="tel:3609546893" class="btn btn-gold">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Call (360) 954-6893
+                  </a>
+                  <a href="#book" class="btn btn-navy-soft" data-service="Faucets &amp; Fixtures">Schedule Service &rarr;</a>
+                </div>
               </div>
-            </div>
-          </article>
-
-          <article class="service-card reveal" data-cat="fixtures">
-            <div class="service-img-wrap">
-              <img src="assets/img-plumber-3.jpg" alt="Faucets & Fixtures" loading="lazy">
-              <span class="service-tag">Fixtures</span>
-            </div>
-            <div class="service-body">
-              <h3>Faucets &amp; Fixtures</h3>
-              <p>Leaky faucets, wobbly toilets and worn-out shower valves, repaired or replaced with fixtures you'll love.</p>
-              <div class="service-more" hidden>
-                <ul>
-                  <li>Kitchen &amp; bath faucet repair or upgrade</li>
-                  <li>Toilet repairs, wax rings &amp; replacements</li>
-                  <li>Shower valves, spigots &amp; shut-off valves</li>
-                </ul>
-                <div class="service-more-cta"><a href="tel:3609546893" class="sm-call">Call (360) 954-6893</a><a href="#book" class="sm-book">Schedule This Service &rarr;</a></div>
-              </div>
-              <div class="service-foot">
-                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
-                <a href="#book" class="service-book" data-service="Faucets & Fixtures">Book &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="service-card reveal" data-cat="fixtures">
-            <div class="service-img-wrap">
-              <img src="assets/img-plumber-1.jpg" alt="Water Softeners" loading="lazy">
-              <span class="service-tag">Water Quality</span>
-            </div>
-            <div class="service-body">
-              <h3>Water Softeners</h3>
-              <p>Hard water leaves spots, scale and dry skin behind. A whole-home softener protects your pipes and appliances.</p>
-              <div class="service-more" hidden>
-                <ul>
-                  <li>Whole-home water softener installation</li>
-                  <li>Water treatment to reduce scale buildup</li>
-                  <li>Longer life for water heaters &amp; fixtures</li>
-                </ul>
-                <div class="service-more-cta"><a href="tel:3609546893" class="sm-call">Call (360) 954-6893</a><a href="#book" class="sm-book">Schedule This Service &rarr;</a></div>
-              </div>
-              <div class="service-foot">
-                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
-                <a href="#book" class="service-book" data-service="Water Softeners">Book &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="service-card reveal" data-cat="fixtures">
-            <div class="service-img-wrap">
-              <img src="assets/img-plumber-2.jpg" alt="Garbage Disposals" loading="lazy">
-              <span class="service-tag">Kitchen</span>
-            </div>
-            <div class="service-body">
-              <h3>Garbage Disposals</h3>
-              <p>Jammed, humming or leaking? We repair and install disposals so your kitchen keeps moving.</p>
-              <div class="service-more" hidden>
-                <ul>
-                  <li>Jammed, leaking or humming disposal repair</li>
-                  <li>Quiet, durable replacement installations</li>
-                  <li>Under-sink trap &amp; drain connection check</li>
-                </ul>
-                <div class="service-more-cta"><a href="tel:3609546893" class="sm-call">Call (360) 954-6893</a><a href="#book" class="sm-book">Schedule This Service &rarr;</a></div>
-              </div>
-              <div class="service-foot">
-                <button type="button" class="btn-link toggle-more" aria-expanded="false">Learn more &darr;</button>
-                <a href="#book" class="service-book" data-service="Garbage Disposals">Book &rarr;</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Emergency Callout Banner -->
-        <div class="urgent-banner reveal">
-          <div class="urgent-icon" aria-hidden="true">💧</div>
-          <div class="urgent-text">
-            <strong>Burst pipe or overflowing toilet?</strong> Call <a href="tel:3609546893">(360) 954-6893</a> and we'll get to you as fast as we can during business hours, Mon–Fri, 8am–5pm.
+            </article>
           </div>
-          <a href="tel:3609546893" class="btn btn-gold btn-sm">Urgent Call Now &rarr;</a>
+
+          <button type="button" class="cf-arrow cf-next" id="cf-next" aria-label="Next service">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <div class="cf-dots" id="cf-dots" aria-label="Service slide indicators">
+          <button type="button" class="cf-dot active" data-cf-idx="0" aria-label="Show Water Heaters"></button>
+          <button type="button" class="cf-dot" data-cf-idx="1" aria-label="Show Drains and Sewer Lines"></button>
+          <button type="button" class="cf-dot" data-cf-idx="2" aria-label="Show Leak Detection and Repiping"></button>
+          <button type="button" class="cf-dot" data-cf-idx="3" aria-label="Show Faucets, Fixtures, Disposals and Water Softeners"></button>
         </div>
       </div>
     </section>
@@ -824,6 +739,6 @@
   <img id="beaver-cursor-el" src="assets/beaver-only-128.png?v=7" alt="" aria-hidden="true" style="position:fixed;top:0;left:0;width:54px;height:54px;pointer-events:none;z-index:10000;transform:translate3d(-120px,-120px,0)">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

@@ -700,4 +700,120 @@
 
     requestAnimationFrame(render);
   })();
+
+
+  /* 3D Perspective Coverflow Services Showcase (v11) */
+  (function initServicesCoverflow() {
+    var shell = document.getElementById('services-coverflow');
+    if (!shell) return;
+    var cards = Array.prototype.slice.call(shell.querySelectorAll('.cf-card'));
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.cf-tab'));
+    var dots = Array.prototype.slice.call(document.querySelectorAll('.cf-dot'));
+    var prevBtn = document.getElementById('cf-prev');
+    var nextBtn = document.getElementById('cf-next');
+    var total = cards.length;
+    if (!total) return;
+
+    var active = 0;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resetTilt(card) {
+      card.classList.remove('is-tilting');
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+    }
+
+    function render(idx) {
+      active = ((idx % total) + total) % total;
+      var prevIdx = (active - 1 + total) % total;
+      var nextIdx = (active + 1) % total;
+
+      cards.forEach(function (card, i) {
+        resetTilt(card);
+        if (i === active) {
+          card.setAttribute('data-pos', 'center');
+          card.setAttribute('aria-hidden', 'false');
+        } else if (i === prevIdx) {
+          card.setAttribute('data-pos', 'prev');
+          card.setAttribute('aria-hidden', 'true');
+        } else if (i === nextIdx) {
+          card.setAttribute('data-pos', 'next');
+          card.setAttribute('aria-hidden', 'true');
+        } else {
+          card.setAttribute('data-pos', 'back');
+          card.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      tabs.forEach(function (tab, i) {
+        var isCur = i === active;
+        tab.classList.toggle('active', isCur);
+        tab.setAttribute('aria-selected', String(isCur));
+      });
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('active', i === active);
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        render(parseInt(tab.getAttribute('data-cf-idx'), 10) || 0);
+      });
+    });
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        render(parseInt(dot.getAttribute('data-cf-idx'), 10) || 0);
+      });
+    });
+    if (prevBtn) prevBtn.addEventListener('click', function () { render(active - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { render(active + 1); });
+
+    cards.forEach(function (card, i) {
+      card.addEventListener('click', function (e) {
+        if (i !== active) {
+          e.preventDefault();
+          render(i);
+        }
+      });
+
+      if (!reduced) {
+        card.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse' || i !== active) return;
+          var rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var nx = (e.clientX - rect.left) / rect.width;
+          var ny = (e.clientY - rect.top) / rect.height;
+          var tiltY = ((nx - 0.5) * 9.5).toFixed(2) + 'deg';
+          var tiltX = ((0.5 - ny) * 8.0).toFixed(2) + 'deg';
+          card.classList.add('is-tilting');
+          card.style.setProperty('--tilt-x', tiltX);
+          card.style.setProperty('--tilt-y', tiltY);
+          card.style.setProperty('--sheen-x', (nx * 100).toFixed(1) + '%');
+          card.style.setProperty('--sheen-y', (ny * 100).toFixed(1) + '%');
+        });
+        card.addEventListener('pointerleave', function () {
+          resetTilt(card);
+        });
+      }
+    });
+
+    shell.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); render(active - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); render(active + 1); }
+    });
+
+    var touchStartX = null;
+    shell.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    shell.addEventListener('touchend', function (e) {
+      if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 42) render(dx < 0 ? active + 1 : active - 1);
+    }, { passive: true });
+
+    render(0);
+  })();
+
 })();
